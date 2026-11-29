@@ -5,6 +5,8 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 const html = fs.readFileSync(path.join(__dirname, '../templates/clustering.html'), 'utf8');
+const indexHtml = fs.readFileSync(path.join(__dirname, '../templates/index.html'), 'utf8');
+const shortcutHtml = [...indexHtml.matchAll(/<button\b[^>]*id="cl-part-[123]"[^>]*>[\s\S]*?<\/button>/g)].map(m=>m[0]).join('');
 const script = html.match(/<script>([\s\S]*?)<\/script>/)[1];
 const metrics = {PTS:'Pontos', REB:'Rebotes', AST:'Assistências', STL:'Roubos', BLK:'Tocos', PF:'Faltas', FG3M:'Cestas de três'};
 const algorithms = {kmeans:'K-Means', hierarchical:'Hierárquico', dbscan:'DBSCAN', gmm:'GMM', spectral:'Spectral'};
@@ -52,9 +54,10 @@ function harness() {
     querySelectorAll(){return this.buttons;}
     setAttribute(key,value){this[key]=value;}
     checkValidity(){if(this.tag!=='input'||!this.attrs.includes('type="number"'))return true;const min=Number((this.attrs.match(/min="([^"]*)"/)||[])[1]),max=Number((this.attrs.match(/max="([^"]*)"/)||[])[1]);return this.value!==''&&Number.isFinite(Number(this.value))&&Number(this.value)>=min&&Number(this.value)<=max&&(this.id!=='cl-min'||Number.isInteger(Number(this.value)));}
-    scrollIntoView(){}
+    scrollIntoView(){this.scrolled=true;}
+    focus(){this.focused=true;}
   }
-  for(const m of html.matchAll(/<([a-z]+)([^>]*\bid="([^"]+)"[^>]*)>/g))elements.set(m[3],new Element(m[3],m[1],m[2]));
+  for(const m of (html+shortcutHtml).matchAll(/<([a-z]+)([^>]*\bid="([^"]+)"[^>]*)>/g))elements.set(m[3],new Element(m[3],m[1],m[2]));
   for(const m of html.matchAll(/<select[^>]*id="([^"]+)"[^>]*>([\s\S]*?)<\/select>/g))elements.get(m[1]).innerHTML=m[2];
   const fetch=async url=>{
     const parsed=new URL(url,'http://localhost'),scope=parsed.searchParams.get('scope')||'group',algorithm=parsed.searchParams.get('algorithm')||'kmeans';
@@ -75,6 +78,8 @@ async function run() {
   const h=harness();await tick();await tick();
   assert.equal(h.get('result').hidden,false);
   assert.equal(h.get('comparison-result').hidden,false);
+  assert.equal(h.get('part-1')['aria-pressed'],'true');
+  for(const part of [1,2,3])assert.equal(h.get('part-'+part).disabled,false);
   for(const name of ['scatter','box','radar','hist','line','count','k-chart','dbscan-chart'])assert(h.plots.has('cl-'+name),name);
   assert.equal((h.get('records').innerHTML.match(/<tr>/g)||[]).length,26);
   await h.get('next').dispatch('click');assert.match(h.get('record-count').textContent,/26–50/);
@@ -88,6 +93,19 @@ async function run() {
   assert.match(h.plots.get('cl-box').layout.title.text,/Rebotes/);
   await h.get('open-best').dispatch('click');await tick();assert.equal(h.get('k').value,2);
   await h.get('reset').dispatch('click');await tick();
+
+  // Atalhos aplicam o recorte, limpam filtros antigos e mantêm a edição manual.
+  h.get('team').value='Denver Nuggets';h.get('search').value='inexistente';h.get('eps').value='';
+  await h.get('part-2').dispatch('click');
+  assert.equal(h.get('scope').value,'group');assert.equal(h.get('algorithm').value,'hierarchical');
+  assert.equal(h.get('search').value,'');assert.equal(h.get('team').value,'');assert.equal(h.get('eps').value,'1.5');
+  assert.equal(h.get('part-2')['aria-pressed'],'true');assert.equal(h.get('title').focused,true);
+  h.get('algorithm').value='spectral';await h.get('algorithm').dispatch('change');
+  await h.get('part-3').dispatch('click');
+  assert.equal(h.get('scope').value,'teams');assert.equal(h.get('algorithm').value,'spectral');assert.equal(h.get('part-3')['aria-pressed'],'true');
+  h.get('scope').value='games';await h.get('scope').dispatch('change');assert.equal(h.get('part-3')['aria-pressed'],'true');
+  await h.get('part-1').dispatch('click');
+  assert.equal(h.get('scope').value,'group');assert.equal(h.get('algorithm').value,'kmeans');assert.equal(h.get('part-1')['aria-pressed'],'true');
 
   // Voltar ao recorte armazenado deve restaurar a comparação imediatamente.
   h.setDeferred(true);h.get('scope').value='teams';const away=h.get('scope').dispatch('change');await tick();
@@ -108,7 +126,7 @@ async function run() {
   h.get('algorithm').value='dbscan';h.setNoise(true);await h.get('algorithm').dispatch('change');
   assert.equal(h.get('k-label').hidden,true);assert.equal(h.get('eps-label').hidden,false);assert.match(h.get('highlights').innerHTML,/Sem grupo/);
   h.get('eps').value='';await h.get('eps').dispatch('change');assert.equal(h.get('status').dataset.state,'error');assert.equal(h.get('result').hidden,true);
-  return 'Interações verificadas: gráficos, paginação, busca, cluster, reset, troca rápida de recortes, resposta atrasada, recuperação de falha e DBSCAN sem grupos.';
+  return 'Interações verificadas: atalhos das três partes, edição manual, gráficos, paginação, busca, reset, troca rápida de recortes, resposta atrasada, recuperação de falha e DBSCAN sem grupos.';
 }
 module.exports=run;
 if(require.main===module)run().then(console.log).catch(error=>{console.error(error);process.exitCode=1;});

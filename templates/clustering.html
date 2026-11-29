@@ -1,6 +1,6 @@
 <section id="agrupamentos" class="panel">
 <span class="section-kicker">De estatísticas individuais a perfis semelhantes</span>
-<h2>1. Padrões de jogo e perfis das equipes</h2>
+<h2 id="cl-title" tabindex="-1">Perfis e resultados</h2>
 <p>Quais partidas se parecem? Quais equipes têm características em comum? Os agrupamentos reúnem observações semelhantes em <strong>pontos, rebotes, assistências, roubos, tocos, faltas e cestas de três</strong>. Compare cinco métodos para reconhecer perfis ofensivos, equilibrados e atípicos na mesma base de dados.</p>
 <div class="analysis-steps"><div><b>1. Escolha o recorte</b><span>Partidas de Lakers e Nuggets, todas as partidas ou médias das equipes.</span></div><div><b>2. Explore os perfis</b><span>Veja os destaques, filtre uma equipe e compare as distribuições.</span></div><div><b>3. Compare os métodos</b><span>Consulte a silhueta e a justificativa da configuração escolhida.</span></div></div>
 <div class="filter-card">
@@ -60,7 +60,7 @@
 </div>
 </section>
 <section id="comparacao-clusters" class="panel">
-<h2>2. Comparação das configurações e conclusão</h2>
+<h2>Comparação e conclusão</h2>
 <p>Os cinco algoritmos usam as mesmas observações do escopo selecionado. K-Means, Hierárquico, GMM e Spectral são comparados com K = 2, 3 e 4. DBSCAN não recebe K: comparamos eps em 75%, 100% e 125% do raio informado (limitado a 0,1–10), mantendo min_samples. Cada linha pode ser aberta para inspecionar seus grupos e gráficos.</p>
 <p id="cl-comparison-status" role="status" aria-live="polite">Aguardando cálculo…</p>
 <div id="cl-comparison-result" hidden>
@@ -77,7 +77,7 @@
 </div>
 </section>
 <section id="teoria-clusters" class="panel">
-<h2>3. Fundamentos dos cinco algoritmos</h2>
+<h2>Fundamentos teóricos</h2>
 <details open><summary>K-Means: centroides, distância, custo e convergência</summary>
 <p>Um centroide é a média vetorial das observações de um cluster: μₖ = (1 / nₖ) Σ xᵢ. A distância euclidiana é d(x, μ) = √Σⱼ(xⱼ − μⱼ)², calculada nas sete variáveis padronizadas. Cada observação vai para o centroide mais próximo; em seguida, recalculam-se as médias de cada grupo. As etapas se repetem até estabilização dos rótulos ou deslocamento dos centros abaixo da tolerância, respeitando o limite de iterações.</p>
 <p>A função de custo é J = Σₖ Σᵢ∈Cₖ ‖xᵢ − μₖ‖² (inércia). A inicialização muda o ponto de partida e pode levar a mínimos locais diferentes. Usamos init = k-means++ para distribuir os centros iniciais, n_init = 20 para comparar vinte inicializações e random_state = 42 para reprodução. n_clusters recebe o K escolhido (2, 3 ou 4); max_iter = 300 e tol = 0,0001 limitam o processo. Grupos aproximadamente compactos são uma hipótese útil, mas não garantida.</p>
@@ -101,6 +101,7 @@
 <p>Referências técnicas: <a href="https://scikit-learn.org/stable/modules/clustering.html" target="_blank" rel="noreferrer">agrupamentos no scikit-learn</a>, <a href="https://scikit-learn.org/stable/modules/mixture.html" target="_blank" rel="noreferrer">misturas gaussianas</a>, <a href="https://scikit-learn.org/stable/modules/generated/sklearn.metrics.silhouette_score.html" target="_blank" rel="noreferrer">Silhouette Score</a>.</p>
 </section>
 <style>
+.project-shortcut{text-align:left;font:inherit;cursor:pointer;transition:background .15s,border-color .15s}.project-shortcut:disabled{opacity:.6;cursor:wait}.project-shortcut[aria-pressed="true"]{border-color:#2864a0;background:#edf5fc;box-shadow:inset 0 3px #2864a0}.project-shortcut .shortcut-action{color:#245e91;font-weight:600;margin-top:12px;font-size:13px}
 [hidden]{display:none!important}.filters input{padding:10px;border:1px solid #b6c5d3;border-radius:7px;background:#fff;max-width:220px;font:inherit}.cl-warning{color:#8b3418}.cl-button{border:1px solid #b6c5d3;background:#eaf1f9;color:#1b3c60;padding:7px 11px;border-radius:6px;cursor:pointer;font:inherit}.cl-button:focus-visible{outline:3px solid #3179b7}details{border-bottom:1px solid #dce5ee;padding:15px 0}summary{cursor:pointer;font-weight:650;color:#28435c}.cl-pill{white-space:nowrap}.chart{overflow:hidden}#cl-result table,#cl-comparison-result table{font-variant-numeric:tabular-nums}
 .analysis-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:22px 0}.analysis-steps b{display:block;color:#28435c;margin-bottom:6px}.analysis-steps span{display:block;font-size:14px;line-height:1.5;color:#566a7d}.filter-card{border:1px solid #d6e2ee;background:#f5f8fc;padding:18px;border-radius:10px;margin:18px 0}.filter-card p{margin:10px 0 0}.filter-card label{font-size:14px;flex:1}.filter-card select{width:100%;min-width:160px}.filter-card .actions{margin-top:14px}.actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.actions a{font-size:14px}.cl-button:hover{background:#dceaf7;border-color:#86a6c2}.cl-button:disabled{opacity:.5;cursor:default}.cl-button.primary{background:#245e91;color:#fff;border-color:#245e91}.insight-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.insight-card{padding:17px;border:1px solid #dce5ee;border-left:4px solid var(--accent,#2864a0);border-radius:8px;background:#f8fbfe;min-width:0}.insight-card h4{font-size:14px;margin:0 0 10px;color:#405c75}.insight-card strong{display:block;font-size:23px;color:#1b3c60}.insight-card p{margin:8px 0 0;font-size:13px;color:#566a7d}.answer-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.answer-card{border:1px solid #dce5ee;border-radius:8px;padding:17px}.answer-card h4{margin:0 0 8px;font-size:15px;color:#28435c}.answer-card p{margin:0;font-size:14px;line-height:1.65}.method-details{margin-top:22px;background:#f8fafc;border:1px solid #dce5ee;border-radius:8px;padding:15px}.chart-card{min-width:0;border:1px solid #e1e9f1;border-radius:10px;margin:16px 0;background:#fff;overflow:hidden}.chart-card>p{padding:0 18px 16px;margin:0;font-size:13px;color:#566a7d;line-height:1.6}.chart-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.chart-grid .chart-card{margin-bottom:0}.chart{height:430px;min-width:0}.decision-card{padding:20px;background:#edf5fc;border:1px solid #c8dced;border-left:4px solid #2864a0;border-radius:9px;margin:18px 0}.decision-card h3{margin:0 0 8px!important}.decision-card p{margin:7px 0 12px}.cl-badge{display:inline-block;font-size:12px;padding:3px 8px;border-radius:4px;background:#deecf7;color:#244d70;margin:2px}.pagination{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:12px 0;font-size:14px}.record-filters{margin-bottom:14px}.record-filters input{max-width:none;width:100%}.record-filters label:first-child{flex:1}.empty-state{padding:25px;text-align:center;color:#566a7d;background:#f5f8fc;border-radius:8px}.plot-error{padding:20px;color:#8b3418}.visual-filters{border-left:4px solid #2864a0}.plotly-notifier{max-width:90vw}@media(max-width:1050px){.chart-grid{grid-template-columns:1fr}}@media(max-width:700px){.analysis-steps,.answer-grid{grid-template-columns:1fr}.analysis-steps{gap:12px}.insight-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.insight-card{padding:12px}.insight-card strong{font-size:20px}.filter-card{padding:14px}.filter-card input{max-width:none}.pagination{align-items:flex-start;flex-direction:column}.chart{height:400px}.chart-card>p{padding:0 12px 14px}.status-row{align-items:flex-start;flex-wrap:wrap}}@media(max-width:380px){.insight-grid{grid-template-columns:1fr}}
 </style>
@@ -125,6 +126,8 @@
   function controls() {
     const db = $('algorithm').value === 'dbscan';
     $('k-label').hidden = db; $('eps-label').hidden = !db; $('min-label').hidden = !db;
+    const part=$('scope').value==='group'?($('algorithm').value==='kmeans'?1:2):3;
+    [1,2,3].forEach(n=>$('part-'+n).setAttribute('aria-pressed',String(n===part)));
     const scopeNotes={group:'Uma observação = uma equipe em um jogo de Lakers ou Nuggets.',games:'Uma observação = uma equipe em um jogo. Todas as equipes da base entram na análise.',teams:'Uma observação = o perfil médio por jogo de uma equipe. Compare as 30 equipes com o mesmo peso.'};
     const methodNotes={kmeans:'K-Means aproxima partidas ou equipes dos centros mais semelhantes. Escolha 2, 3 ou 4 grupos.',hierarchical:'O método hierárquico une perfis semelhantes; K define quantos grupos ficam no corte final.',dbscan:'DBSCAN descobre a quantidade de grupos. Aumentar o raio tende a unir mais observações; ruído indica perfis sem vizinhança suficiente.',gmm:'GMM estima probabilidades de pertencimento. K define o número de componentes; cada observação aparece no grupo mais provável.',spectral:'Spectral agrupa perfis a partir de uma rede de vizinhança. K define quantos grupos serão formados.'};
     $('scope-help').textContent=scopeNotes[$('scope').value];$('method-help').textContent=methodNotes[$('algorithm').value];
@@ -274,6 +277,19 @@
     $('algorithm').value=r.algorithm;if(r.k)$('k').value=r.k;if(r.eps)$('eps').value=r.eps;if(r.min_samples)$('min').value=r.min_samples;
     controls();load();document.getElementById('agrupamentos').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
   }
+  function applyPart(part, navigate=true) {
+    $('scope').value=part===3?'teams':'group';
+    if(part!==3)$('algorithm').value=part===1?'kmeans':'hierarchical';
+    $('k').value='3';$('eps').value='1.5';$('min').value='5';
+    $('team').value='';$('metric').value='PTS';$('x').value='AST';
+    $('record-cluster').value='';$('search').value='';$('page-size').value='25';recordPage=1;
+    const loading=load();
+    if(navigate){
+      $('title').focus({preventScroll:true});
+      document.getElementById('agrupamentos').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+    }
+    return loading;
+  }
   function showComparison() {
     $('comparison-result').hidden=false;renderComparison();$('comparison-status').textContent='Comparação atualizada para o recorte selecionado.';
   }
@@ -301,7 +317,8 @@
     $('search').addEventListener('input',()=>{recordPage=1;renderRecords();});
     $('prev').addEventListener('click',()=>{recordPage--;renderRecords();});$('next').addEventListener('click',()=>{recordPage++;renderRecords();});
     $('retry').addEventListener('click',load);
-    $('reset').addEventListener('click',()=>{$('scope').value='group';$('algorithm').value='kmeans';$('k').value='3';$('eps').value='1.5';$('min').value='5';$('team').value='';$('metric').value='PTS';$('x').value='AST';$('record-cluster').value='';$('search').value='';$('page-size').value='25';load();});
+    $('reset').addEventListener('click',()=>applyPart(1,false));
+    [1,2,3].forEach(part=>{$('part-'+part).addEventListener('click',()=>applyPart(part));$('part-'+part).disabled=false;});
     await load();
   }
   initClustering().catch(e=>{status('Não foi possível carregar as opções. Recarregue a página para tentar novamente. '+e.message,'error');$('retry').hidden=true;});

@@ -151,6 +151,10 @@ class ClusteringTest(unittest.TestCase):
         self.assertIn('href="/projeto-2" aria-current="page">Projeto 2</a>', page)
         self.assertIn('href="/">Projeto 1</a>', page)
         self.assertIn('Partes do Projeto 2', page)
+        for part in (1, 2, 3):
+            self.assertIn(f'id="cl-part-{part}"', page)
+        for title in ('Perfis e resultados', 'Comparação e conclusão', 'Fundamentos teóricos'):
+            self.assertIn(title, page)
         self.assertNotIn('async function loadQuality', page)
         self.assertIn('function initClustering', page)
         self.assertNotIn('{% include', page)
