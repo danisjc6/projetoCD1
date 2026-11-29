@@ -1,0 +1,116 @@
+<nav class="site-nav" aria-label="Navegação por tema" data-expanded="false">
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation-topics">
+    <svg class="menu-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16"/></svg> Menu de análises <span class="menu-toggle-label">Abrir</span>
+  </button>
+  <div class="nav-items" id="navigation-topics">
+    <details class="nav-group">
+      <summary>Dados e estatísticas <svg class="nav-chevron" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="m5 7.5 5 5 5-5"/></svg></summary>
+      <div class="nav-dropdown">
+        <p>Conheça a base e explore os números.</p>
+        <a href="#base"><span class="nav-number">01</span><span>Base e qualidade dos dados</span></a>
+        <a href="#estatisticas"><span class="nav-number">02</span><span>Estatísticas por equipe</span></a>
+        <a href="#graficos"><span class="nav-number">03</span><span>Distribuições e gráficos</span></a>
+      </div>
+    </details>
+    <details class="nav-group">
+      <summary>Anomalias <svg class="nav-chevron" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="m5 7.5 5 5 5-5"/></svg></summary>
+      <div class="nav-dropdown">
+        <p>Identifique e interprete valores atípicos.</p>
+        <a href="#anomalias"><span class="nav-number">04</span><span>Detecção de anomalias</span></a>
+        <a href="#concordancia"><span class="nav-number">05</span><span>Concordância dos detectores</span></a>
+        <a href="#critica"><span class="nav-number">06</span><span>Interpretação dos resultados</span></a>
+      </div>
+    </details>
+    <details class="nav-group">
+      <summary>Comparação das equipes <svg class="nav-chevron" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="m5 7.5 5 5 5-5"/></svg></summary>
+      <div class="nav-dropdown">
+        <p>Compare Lakers e Nuggets em conjunto.</p>
+        <a href="#comparativos"><span class="nav-number">07</span><span>Dispersão e assimetria</span></a>
+        <a href="#sintese"><span class="nav-number">08</span><span>Síntese estatística</span></a>
+      </div>
+    </details>
+    <details class="nav-group">
+      <summary>Perfis e agrupamentos <svg class="nav-chevron" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="m5 7.5 5 5 5-5"/></svg></summary>
+      <div class="nav-dropdown">
+        <p>Descubra padrões nas partidas e equipes.</p>
+        <a href="#agrupamentos"><span class="nav-number">10</span><span>Clusters, perfis e gráficos</span></a>
+        <a href="#comparacao-clusters"><span class="nav-number">11</span><span>Comparação dos cinco métodos</span></a>
+      </div>
+    </details>
+    <details class="nav-group">
+      <summary>Fundamentos <svg class="nav-chevron" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="m5 7.5 5 5 5-5"/></svg></summary>
+      <div class="nav-dropdown">
+        <p>Entenda os critérios usados na análise.</p>
+        <a href="#metodologia"><span class="nav-number">09</span><span>Metodologia estatística</span></a>
+        <a href="#teoria-clusters"><span class="nav-number">12</span><span>Teoria dos algoritmos</span></a>
+      </div>
+    </details>
+  </div>
+</nav>
+<style>
+.site-nav{display:block;position:relative;margin-top:24px;border-top:1px solid #ffffff24;padding-top:8px;z-index:5}
+.site-nav .nav-items{display:flex;align-items:stretch;gap:6px;flex-wrap:wrap}
+.site-nav .nav-group{position:relative;border:0;padding:0;margin:0;background:none}
+.site-nav .nav-group>summary{display:flex;align-items:center;justify-content:space-between;gap:10px;list-style:none;color:#e0eaf5;font-weight:600;font-size:14px;line-height:1.4;padding:12px 14px;border-radius:8px;cursor:pointer;min-height:46px;border-bottom:2px solid transparent;transition:background .18s,color .18s}
+.site-nav summary::-webkit-details-marker{display:none}
+.site-nav .nav-group>summary:hover,.site-nav .nav-group[open]>summary{background:#ffffff12;color:#fff}
+.site-nav .nav-group.is-active>summary{border-bottom-color:#9ec8eb;color:#fff}
+.site-nav .nav-chevron{display:block;width:16px;height:16px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;color:#abc3da;transition:transform .18s,color .18s}
+.site-nav .nav-group>summary:hover .nav-chevron,.site-nav .nav-group[open] .nav-chevron{color:#fff}
+.site-nav .nav-group[open] .nav-chevron{transform:rotate(180deg)}
+.site-nav .menu-icon{display:block;width:20px;height:20px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round}
+.site-nav .nav-dropdown{position:absolute;top:calc(100% + 8px);left:0;width:310px;max-width:calc(100vw - 36px);padding:10px;background:#fff;border:1px solid #dce5ee;border-radius:10px;box-shadow:0 12px 32px #132d4b30}
+.site-nav .nav-group:nth-last-child(-n+2) .nav-dropdown{left:auto;right:0}
+.site-nav .nav-dropdown p{font-size:12px;color:#60758a;margin:4px 10px 9px;line-height:1.5}
+.site-nav .nav-dropdown a{display:flex;align-items:center;gap:12px;color:#28435c;background:transparent;font-size:14px;padding:11px 10px;line-height:1.4;border-radius:6px;text-decoration:none;min-height:44px}
+.site-nav .nav-dropdown a:hover,.site-nav .nav-dropdown a[aria-current="location"]{background:#eaf2fa;color:#19496f}
+.site-nav .nav-number{font-size:11px;font-weight:700;font-variant-numeric:tabular-nums;color:#577c9d;background:#eef4f9;padding:5px;border-radius:4px;flex-shrink:0}
+.site-nav .menu-toggle{display:none;width:100%;align-items:center;gap:10px;border:0;background:transparent;color:#fff;padding:10px 0;text-align:left;font-weight:600;cursor:pointer}
+.site-nav .menu-toggle-label{margin-left:auto;font-size:12px;font-weight:400;color:#cbd9eb}
+@media(max-width:1050px){
+  .site-nav{margin-top:18px}.site-nav .menu-toggle{display:flex}.site-nav .nav-items{flex-direction:column;gap:2px}
+  .site-nav.is-enhanced:not([data-expanded="true"]) .nav-items{display:none}
+  .site-nav .nav-group>summary{padding:12px 8px}
+  .site-nav .nav-dropdown,.site-nav .nav-group:nth-last-child(-n+2) .nav-dropdown{position:static;width:100%;max-width:none;box-shadow:none;margin:4px 0 10px}
+}
+</style>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const nav=document.querySelector('.site-nav');
+  const toggle=nav.querySelector('.menu-toggle');
+  const groups=[...nav.querySelectorAll('.nav-group')];
+  const links=[...nav.querySelectorAll('a[href^="#"]')];
+  const sections=links.map(link=>document.getElementById(link.hash.slice(1))).filter(Boolean)
+    .sort((a,b)=>a.compareDocumentPosition(b)&Node.DOCUMENT_POSITION_FOLLOWING?-1:1);
+  nav.classList.add('is-enhanced');
+  function closeGroups(){groups.forEach(group=>group.open=false);}
+  function expand(expanded){nav.dataset.expanded=String(expanded);toggle.setAttribute('aria-expanded',String(expanded));nav.querySelector('.menu-toggle-label').textContent=expanded?'Fechar':'Abrir';}
+  function markCurrent(id){
+    links.forEach(link=>{if(link.hash==='#'+id)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current');});
+    groups.forEach(group=>group.classList.toggle('is-active',Boolean(group.querySelector('[aria-current="location"]'))));
+  }
+  toggle.addEventListener('click',()=>{const expanded=nav.dataset.expanded!=='true';expand(expanded);if(!expanded)closeGroups();});
+  groups.forEach(group=>group.addEventListener('toggle',()=>{if(group.open)groups.filter(other=>other!==group).forEach(other=>other.open=false);}));
+  document.addEventListener('click',event=>{if(!nav.contains(event.target)){closeGroups();expand(false);}});
+  nav.addEventListener('keydown',event=>{
+    if(event.key==='Escape'){
+      const opened=groups.find(group=>group.open);closeGroups();
+      if(opened)opened.querySelector('summary').focus();else{expand(false);toggle.focus();}
+      event.preventDefault();
+    }
+  });
+  links.forEach(link=>link.addEventListener('click',()=>{
+    const target=document.getElementById(link.hash.slice(1));closeGroups();expand(false);markCurrent(link.hash.slice(1));
+    if(target){const heading=target.querySelector('h2')||target;heading.setAttribute('tabindex','-1');heading.focus({preventScroll:true});}
+  }));
+  let scheduled=false;
+  function updateCurrent(){
+    scheduled=false;const position=window.innerHeight*.25;
+    const current=sections.filter(section=>section.getBoundingClientRect().top<=position).pop();
+    markCurrent(current?.id||'');
+  }
+  function schedule(){if(!scheduled){scheduled=true;requestAnimationFrame(updateCurrent);}}
+  window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',schedule);
+  window.addEventListener('hashchange',schedule);updateCurrent();
+});
+</script>

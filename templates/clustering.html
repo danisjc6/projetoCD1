@@ -1,0 +1,309 @@
+<section id="agrupamentos" class="panel">
+<span class="section-kicker">De estatísticas individuais a perfis semelhantes</span>
+<h2>10. Padrões de jogo e perfis das equipes</h2>
+<p>Quais partidas se parecem? Quais equipes têm características em comum? Os agrupamentos reúnem observações semelhantes em <strong>pontos, rebotes, assistências, roubos, tocos, faltas e cestas de três</strong>. Compare cinco métodos para reconhecer perfis ofensivos, equilibrados e atípicos na mesma base de dados.</p>
+<div class="analysis-steps"><div><b>1. Escolha o recorte</b><span>Partidas de Lakers e Nuggets, todas as partidas ou médias das equipes.</span></div><div><b>2. Explore os perfis</b><span>Veja os destaques, filtre uma equipe e compare as distribuições.</span></div><div><b>3. Compare os métodos</b><span>Consulte a silhueta e a justificativa da configuração escolhida.</span></div></div>
+<div class="filter-card">
+<div class="filters">
+  <label>O que analisar<select id="cl-scope" aria-describedby="cl-scope-help"></select></label>
+  <label>Algoritmo<select id="cl-algorithm"></select></label>
+  <label id="cl-k-label">Quantidade de clusters (K)<select id="cl-k"><option>2</option><option selected>3</option><option>4</option></select></label>
+  <label id="cl-eps-label" hidden>Raio eps (escala padronizada)<input id="cl-eps" type="number" min="0.1" max="10" step="any" value="1.5" required></label>
+  <label id="cl-min-label" hidden>Mínimo de observações<input id="cl-min" type="number" min="2" max="50" step="1" value="5" required></label>
+</div>
+<p id="cl-scope-help" class="muted"></p><p id="cl-method-help" class="muted"></p>
+<div class="actions"><button id="cl-reset" class="cl-button" type="button">Restaurar seleção inicial</button><a href="#comparacao-clusters">Comparar os cinco métodos →</a></div>
+</div>
+<div class="status-row"><p id="cl-status" role="status" aria-live="polite">Preparando agrupamentos…</p><button id="cl-retry" class="cl-button" type="button" hidden>Tentar novamente</button></div>
+<div id="cl-result" aria-busy="false" hidden>
+<div id="cl-summary" class="stats"></div><p id="cl-data-note" class="muted"></p>
+<p id="cl-warnings" class="cl-warning" role="status"></p>
+<h3 id="cl-highlights-heading">O que caracteriza cada grupo?</h3>
+<p class="muted">Destaques pela média por jogo, no recorte completo. Um mesmo cluster pode liderar mais de uma característica.</p>
+<div id="cl-highlights" class="insight-grid"></div>
+<h3>Respostas sobre os perfis esportivos</h3><div id="cl-answers" class="answer-grid"></div>
+<details class="method-details"><summary>Como os dados foram preparados e por que estes parâmetros?</summary>
+<h3>Preparação e decisões metodológicas</h3>
+<p>PTS, REB, AST, STL, BLK, PF e FG3M entram simultaneamente no modelo. Padronização: z = (x − média) / desvio padrão populacional, recalculada para cada escopo; todas as variáveis têm o mesmo peso inicial. IDs, resultado do jogo, nomes e datas não entram nas distâncias. Zeros e outliers são preservados. Registros sem equipe ou com valores não finitos nas sete métricas são apenas excluídos do cálculo e contabilizados abaixo; o CSV permanece intacto.</p>
+<p>Nos perfis de equipes, calculamos a média por jogo de cada time antes de padronizar, dando o mesmo peso a cada equipe. Nos escopos de partidas, cada linha representa uma equipe em um jogo: confrontos podem ter duas linhas, uma por equipe. As datas delimitam o período disponível, que pode não cobrir a temporada completa.</p>
+<div id="cl-scaling"></div>
+<h3>Configuração aplicada</h3><div id="cl-parameters"></div><p id="cl-parameter-note"></p>
+</details>
+<h3>Perfis e interpretação dos clusters</h3>
+<p class="muted">C1, C2… são ordenados pela média de pontos nesta configuração. A numeração não identifica o mesmo grupo entre algoritmos, valores de K ou escopos. Ruído (DBSCAN) aparece separado e não recebe um perfil de cluster.</p>
+<div id="cl-profiles"></div><details><summary>Ler a interpretação detalhada dos perfis</summary><div id="cl-interpretation"></div></details>
+<h3 id="cl-visuals">Explore as diferenças nos gráficos</h3>
+<div class="filter-card visual-filters"><div class="filters">
+  <label>Equipe nos gráficos e registros<select id="cl-team"></select></label>
+  <label>Variável principal / eixo Y<select id="cl-metric"></select></label>
+  <label>Eixo X da dispersão<select id="cl-x"></select></label>
+</div>
+<p class="muted">Atualização automática. A equipe filtra gráficos e registros, sem recalcular os grupos. O radar e os destaques continuam mostrando o recorte completo.</p>
+<p id="cl-view-note" role="status"></p></div>
+<p class="chart-help">Passe o cursor para ver os valores. Clique em uma legenda para ocultar ou mostrar um grupo; dê dois cliques no gráfico para restaurar o zoom. Use a câmera para salvar a imagem.</p>
+<details><summary>Estatísticas da variável selecionada por cluster</summary><div id="cl-selected-stats"></div></details>
+<div class="chart-grid">
+<article class="chart-card"><div id="cl-scatter" class="chart"></div><p id="cl-scatter-note"></p></article>
+<article class="chart-card"><div id="cl-box" class="chart"></div><p id="cl-box-note"></p></article>
+<article class="chart-card"><div id="cl-radar" class="chart"></div><p id="cl-radar-note"></p></article>
+<article class="chart-card"><div id="cl-hist" class="chart"></div><p id="cl-hist-note"></p></article>
+</div>
+<article class="chart-card"><div id="cl-line" class="chart"></div><p id="cl-line-note"></p></article>
+<article class="chart-card"><div id="cl-count" class="chart"></div><p id="cl-count-note"></p></article>
+<div id="cl-game-count" class="chart" hidden></div><p id="cl-game-count-note" hidden></p>
+<h3>Quais observações pertencem a cada cluster?</h3>
+<div class="filters record-filters"><label>Buscar equipe, confronto ou jogo<input id="cl-search" type="search" placeholder="Ex.: Lakers ou um ID de jogo"></label><label>Cluster na tabela<select id="cl-record-cluster"><option value="">Todos os clusters</option></select></label><label>Registros por página<select id="cl-page-size"><option value="25">25</option><option value="50">50</option><option value="all">Todos</option></select></label></div>
+<div id="cl-records"></div><div class="pagination"><span id="cl-record-count" role="status" aria-live="polite"></span><div class="actions"><button id="cl-prev" class="cl-button" type="button">← Anterior</button><button id="cl-next" class="cl-button" type="button">Próxima →</button></div></div>
+<h3>Quais equipes apresentam perfis semelhantes?</h3>
+<p>Vizinhos são calculados pela distância euclidiana entre médias das equipes, com a mesma escala usada pelo modelo. A vizinhança ofensiva considera apenas PTS, AST e FG3M nessa escala; ela complementa o agrupamento nas sete variáveis. Distância menor indica maior semelhança descritiva.</p>
+<div id="cl-team-profiles"></div><p id="cl-team-note"></p>
+</div>
+</section>
+<section id="comparacao-clusters" class="panel">
+<h2>11. Comparação das configurações e conclusão</h2>
+<p>Os cinco algoritmos usam as mesmas observações do escopo selecionado. K-Means, Hierárquico, GMM e Spectral são comparados com K = 2, 3 e 4. DBSCAN não recebe K: comparamos eps em 75%, 100% e 125% do raio informado (limitado a 0,1–10), mantendo min_samples. Cada linha pode ser aberta para inspecionar seus grupos e gráficos.</p>
+<p id="cl-comparison-status" role="status" aria-live="polite">Aguardando cálculo…</p>
+<div id="cl-comparison-result" hidden>
+<div id="cl-best" class="decision-card"></div>
+<div id="cl-comparison-table"></div>
+<div id="cl-k-chart" class="chart"></div><p id="cl-k-note"></p>
+<div id="cl-dbscan-chart" class="chart"></div><p id="cl-dbscan-note"></p>
+<h3>Escolha justificada por algoritmo</h3><div id="cl-recommendations"></div>
+<h3>Escolha geral e limitações</h3><p id="cl-conclusion"></p><p id="cl-criterion"></p>
+<p>A silhueta compara coesão e separação geométrica: s = (b − a) / max(a, b), onde a é a distância média ao próprio cluster e b é a menor distância média a outro cluster. Varia de −1 a 1; valores maiores indicam maior separação, próximos de zero indicam sobreposição e negativos sugerem atribuições pouco adequadas. Clusters unitários recebem silhueta zero. A medida exige entre 2 e n−1 clusters.</p>
+<p>Silhueta não é acurácia e favorece certas geometrias. No DBSCAN, o cálculo exclui o ruído e informa a cobertura. Inércia só é comparada entre K-Means do mesmo escopo; AIC/BIC só entre GMM do mesmo escopo (menor é melhor). Convergência numérica não comprova estabilidade entre amostras. Resultados não controlam ritmo, adversário, lesões ou prorrogação, e dados da mesma equipe podem ser dependentes. Médias de equipe ocultam variações entre partidas.</p>
+<h3>Concordância entre algoritmos</h3><div id="cl-agreement"></div>
+<p class="muted">Índice de Rand ajustado (ARI), referência K = 3 e DBSCAN no raio informado: 1 indica partições iguais, aproximadamente 0 indica concordância ao acaso e valores negativos indicam menor concordância. Calculado apenas nas observações atribuídas por ambos os métodos; não é acurácia. “—” indica comparação sem pelo menos dois grupos em cada partição.</p>
+</div>
+</section>
+<section id="teoria-clusters" class="panel">
+<h2>12. Fundamentos dos cinco algoritmos</h2>
+<details open><summary>K-Means: centroides, distância, custo e convergência</summary>
+<p>Um centroide é a média vetorial das observações de um cluster: μₖ = (1 / nₖ) Σ xᵢ. A distância euclidiana é d(x, μ) = √Σⱼ(xⱼ − μⱼ)², calculada nas sete variáveis padronizadas. Cada observação vai para o centroide mais próximo; em seguida, recalculam-se as médias de cada grupo. As etapas se repetem até estabilização dos rótulos ou deslocamento dos centros abaixo da tolerância, respeitando o limite de iterações.</p>
+<p>A função de custo é J = Σₖ Σᵢ∈Cₖ ‖xᵢ − μₖ‖² (inércia). A inicialização muda o ponto de partida e pode levar a mínimos locais diferentes. Usamos init = k-means++ para distribuir os centros iniciais, n_init = 20 para comparar vinte inicializações e random_state = 42 para reprodução. n_clusters recebe o K escolhido (2, 3 ou 4); max_iter = 300 e tol = 0,0001 limitam o processo. Grupos aproximadamente compactos são uma hipótese útil, mas não garantida.</p>
+</details>
+<details><summary>Hierarchical Clustering: aglomeração e Ward</summary>
+<p>Cada observação começa isolada. A cada passo, unem-se os grupos que produzem o menor aumento da soma dos quadrados dentro dos grupos: Δ(A,B) = nₐnᵦ / (nₐ+nᵦ) × ‖μₐ−μᵦ‖². A árvore de fusões é cortada em K grupos. Usamos linkage = ward e distância euclidiana, que são compatíveis entre si; K controla o corte. O algoritmo é determinístico para a mesma ordem de entrada e não usa init, n_init ou random_state. Fusões não são desfeitas, e observações extremas podem influenciá-las.</p>
+</details>
+<details><summary>DBSCAN: densidade, vizinhança e ruído</summary>
+<p>A vizinhança Nε(x) contém pontos com distância euclidiana ≤ eps. Um ponto central tem pelo menos min_samples observações nessa vizinhança, contando o próprio ponto. Regiões conectadas por pontos centrais formam clusters; pontos de borda podem ser agregados e os restantes recebem rótulo −1 (ruído). A expansão termina quando as regiões foram visitadas. Não há K, centroides ajustados, inicialização aleatória ou função de inércia a minimizar.</p>
+<p>O valor inicial eps = 1,50 é exploratório no espaço padronizado, e min_samples = 5 exige suporte local mínimo. Ambos são ajustáveis e a comparação testa raios vizinhos. Raios pequenos podem gerar apenas ruído; grandes podem unir tudo. Um único raio pode ser inadequado para densidades diferentes. Ruído não significa erro de registro; seus valores são mantidos e exibidos.</p>
+</details>
+<details><summary>Gaussian Mixture Model: mistura e probabilidades</summary>
+<p>O GMM modela p(x) = Σₖ πₖ N(x | μₖ, Σₖ). O algoritmo EM alterna probabilidades de pertencimento (etapa E) e atualização de pesos, médias e covariâncias (etapa M), buscando aumentar a log-verossimilhança até estabilizar ou atingir o limite de iterações. Para os gráficos, atribuímos cada observação ao componente de maior probabilidade; a tabela mostra essa probabilidade interna ao modelo, que não representa certeza esportiva.</p>
+<p>n_components recebe K; init_params = kmeans, n_init = 10 e random_state = 42 controlam o ajuste. covariance_type = diag reduz parâmetros, especialmente com apenas 30 equipes, assumindo covariâncias internas sem termos cruzados. reg_covar = 0,000001 reduz singularidades e max_iter = 300 limita o EM. AIC e BIC penalizam complexidade; preferem-se valores menores entre ajustes na mesma base. Componentes gaussianos podem não representar bem contagens ou formas irregulares.</p>
+</details>
+<details><summary>Spectral Clustering: grafo e autovetores</summary>
+<p>Construímos um grafo de afinidade com até dez vizinhos por observação. Para sua matriz W e graus D, o Laplaciano normalizado é L = I − D⁻¹ᐟ² W D⁻¹ᐟ². Autovetores associados aos menores autovalores fornecem uma representação em que um agrupamento procura separar regiões fracamente conectadas. A afinidade por vizinhos evita depender de uma largura gaussiana única.</p>
+<p>n_clusters recebe K; affinity = nearest_neighbors, n_neighbors = min(10, n−1), eigen_solver = arpack e assign_labels = kmeans. n_init = 20 e random_state = 42 controlam a atribuição final por K-Means. O processo envolve solução espectral e convergência dessa atribuição, não a minimização da inércia no espaço original. Grafos desconectados podem prejudicar a interpretação; alertas do ajuste são exibidos. O método pode capturar formas não convexas, mas depende da escolha do grafo.</p>
+</details>
+<p class="muted">As médias descritivas mostradas para Hierárquico, DBSCAN e Spectral resumem seus grupos; não são centros usados por esses algoritmos para atribuir novas partidas. No GMM, médias descritivas dos rótulos rígidos podem diferir dos centros probabilísticos ajustados.</p>
+<p>Referências técnicas: <a href="https://scikit-learn.org/stable/modules/clustering.html" target="_blank" rel="noreferrer">agrupamentos no scikit-learn</a>, <a href="https://scikit-learn.org/stable/modules/mixture.html" target="_blank" rel="noreferrer">misturas gaussianas</a>, <a href="https://scikit-learn.org/stable/modules/generated/sklearn.metrics.silhouette_score.html" target="_blank" rel="noreferrer">Silhouette Score</a>.</p>
+</section>
+<style>
+[hidden]{display:none!important}.filters input{padding:10px;border:1px solid #b6c5d3;border-radius:7px;background:#fff;max-width:220px;font:inherit}.cl-warning{color:#8b3418}.cl-button{border:1px solid #b6c5d3;background:#eaf1f9;color:#1b3c60;padding:7px 11px;border-radius:6px;cursor:pointer;font:inherit}.cl-button:focus-visible{outline:3px solid #3179b7}details{border-bottom:1px solid #dce5ee;padding:15px 0}summary{cursor:pointer;font-weight:650;color:#28435c}.cl-pill{white-space:nowrap}.chart{overflow:hidden}#cl-result table,#cl-comparison-result table{font-variant-numeric:tabular-nums}
+.analysis-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:22px 0}.analysis-steps b{display:block;color:#28435c;margin-bottom:6px}.analysis-steps span{display:block;font-size:14px;line-height:1.5;color:#566a7d}.filter-card{border:1px solid #d6e2ee;background:#f5f8fc;padding:18px;border-radius:10px;margin:18px 0}.filter-card p{margin:10px 0 0}.filter-card label{font-size:14px;flex:1}.filter-card select{width:100%;min-width:160px}.filter-card .actions{margin-top:14px}.actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.actions a{font-size:14px}.cl-button:hover{background:#dceaf7;border-color:#86a6c2}.cl-button:disabled{opacity:.5;cursor:default}.cl-button.primary{background:#245e91;color:#fff;border-color:#245e91}.insight-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.insight-card{padding:17px;border:1px solid #dce5ee;border-left:4px solid var(--accent,#2864a0);border-radius:8px;background:#f8fbfe;min-width:0}.insight-card h4{font-size:14px;margin:0 0 10px;color:#405c75}.insight-card strong{display:block;font-size:23px;color:#1b3c60}.insight-card p{margin:8px 0 0;font-size:13px;color:#566a7d}.answer-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.answer-card{border:1px solid #dce5ee;border-radius:8px;padding:17px}.answer-card h4{margin:0 0 8px;font-size:15px;color:#28435c}.answer-card p{margin:0;font-size:14px;line-height:1.65}.method-details{margin-top:22px;background:#f8fafc;border:1px solid #dce5ee;border-radius:8px;padding:15px}.chart-card{min-width:0;border:1px solid #e1e9f1;border-radius:10px;margin:16px 0;background:#fff;overflow:hidden}.chart-card>p{padding:0 18px 16px;margin:0;font-size:13px;color:#566a7d;line-height:1.6}.chart-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.chart-grid .chart-card{margin-bottom:0}.chart{height:430px;min-width:0}.decision-card{padding:20px;background:#edf5fc;border:1px solid #c8dced;border-left:4px solid #2864a0;border-radius:9px;margin:18px 0}.decision-card h3{margin:0 0 8px!important}.decision-card p{margin:7px 0 12px}.cl-badge{display:inline-block;font-size:12px;padding:3px 8px;border-radius:4px;background:#deecf7;color:#244d70;margin:2px}.pagination{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:12px 0;font-size:14px}.record-filters{margin-bottom:14px}.record-filters input{max-width:none;width:100%}.record-filters label:first-child{flex:1}.empty-state{padding:25px;text-align:center;color:#566a7d;background:#f5f8fc;border-radius:8px}.plot-error{padding:20px;color:#8b3418}.visual-filters{border-left:4px solid #2864a0}.plotly-notifier{max-width:90vw}@media(max-width:1050px){.chart-grid{grid-template-columns:1fr}}@media(max-width:700px){.analysis-steps,.answer-grid{grid-template-columns:1fr}.analysis-steps{gap:12px}.insight-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.insight-card{padding:12px}.insight-card strong{font-size:20px}.filter-card{padding:14px}.filter-card input{max-width:none}.pagination{align-items:flex-start;flex-direction:column}.chart{height:400px}.chart-card>p{padding:0 12px 14px}.status-row{align-items:flex-start;flex-wrap:wrap}}@media(max-width:380px){.insight-grid{grid-template-columns:1fr}}
+</style>
+<script>
+(() => {
+  const $ = id => document.getElementById('cl-' + id);
+  const f = x => x == null || !Number.isFinite(Number(x)) ? '—' : Number(x).toLocaleString('pt-BR', {minimumFractionDigits:2, maximumFractionDigits:2});
+  const esc = x => String(x ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const cluster = c => Number(c) < 0 ? 'Ruído' : `C${Number(c) + 1}`;
+  const colors = ['#2864a0','#ca681a','#287f5c','#9553a0','#bf4056','#697627'];
+  const color = c => c < 0 ? '#697887' : colors[c % colors.length];
+  const table = (heads, rows) => `<div class="scroll" tabindex="0" role="region" aria-label="Tabela com rolagem horizontal e vertical"><table><thead><tr>${heads.map(h=>`<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(v=>`<td>${v}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  const select = (id, entries) => { $(id).innerHTML = entries.map(([v,t])=>`<option value="${esc(v)}">${esc(t)}</option>`).join(''); };
+  let metrics = {}, data = null, comparison = null, version = 0, comparisonKey = '', controller, recordPage = 1, comparisonFailed = false;
+  const date = value => value ? value.slice(0,10).split('-').reverse().join('/') : 'Sem data';
+  const status = (message, state='ready') => { $('status').textContent=message; $('status').dataset.state=state; $('retry').hidden=state!=='error'&&!comparisonFailed; $('result').setAttribute('aria-busy',String(state==='loading')); };
+  const params = () => new URLSearchParams({scope:$('scope').value, algorithm:$('algorithm').value, k:$('k').value, eps:$('eps').value, min_samples:$('min').value});
+  const configLabel = r => r.algorithm === 'dbscan' ? `eps=${f(r.eps)}, min=${r.min_samples}` : `K=${r.k}`;
+  const mean = a => a.length ? a.reduce((s,v)=>s+v,0)/a.length : null;
+  const unit = () => data.metadata.scope === 'teams' ? 'média por jogo da equipe' : 'por jogo';
+  const request = async (url, signal) => { const r = await fetch(url, {signal}); const d = await r.json(); if(!r.ok) throw Error(d.error || `Erro HTTP ${r.status}`); return d; };
+  function controls() {
+    const db = $('algorithm').value === 'dbscan';
+    $('k-label').hidden = db; $('eps-label').hidden = !db; $('min-label').hidden = !db;
+    const scopeNotes={group:'Uma observação = uma equipe em um jogo de Lakers ou Nuggets.',games:'Uma observação = uma equipe em um jogo. Todas as equipes da base entram na análise.',teams:'Uma observação = o perfil médio por jogo de uma equipe. Compare as 30 equipes com o mesmo peso.'};
+    const methodNotes={kmeans:'K-Means aproxima partidas ou equipes dos centros mais semelhantes. Escolha 2, 3 ou 4 grupos.',hierarchical:'O método hierárquico une perfis semelhantes; K define quantos grupos ficam no corte final.',dbscan:'DBSCAN descobre a quantidade de grupos. Aumentar o raio tende a unir mais observações; ruído indica perfis sem vizinhança suficiente.',gmm:'GMM estima probabilidades de pertencimento. K define o número de componentes; cada observação aparece no grupo mais provável.',spectral:'Spectral agrupa perfis a partir de uma rede de vizinhança. K define quantos grupos serão formados.'};
+    $('scope-help').textContent=scopeNotes[$('scope').value];$('method-help').textContent=methodNotes[$('algorithm').value];
+  }
+  function plot(id, traces, title, x, y, extra = {}) {
+    if (!window.Plotly) { $(id).textContent = 'Gráfico indisponível: não foi possível carregar Plotly. As tabelas permanecem disponíveis.'; return; }
+    const narrow=window.innerWidth<700;
+    const wrap=(text,width)=>esc(text).split(' ').reduce((lines,word)=>{if(lines[lines.length-1].length+word.length>width)lines.push(word);else lines[lines.length-1]+=(lines[lines.length-1]?' ':'')+word;return lines;},['']).join('<br>');
+    const axis=label=>({title:{text:wrap(label,narrow?28:40),font:{size:12},standoff:12},automargin:true,gridcolor:'#edf1f6',zerolinecolor:'#c5d3e0',tickfont:{size:11}});
+    const layout={title:{text:wrap(title,narrow?30:48),x:.04,xanchor:'left',font:{size:15,color:'#28435c'}},margin:{t:85,b:85,l:narrow?55:65,r:25},
+      xaxis:axis(x),yaxis:axis(y),showlegend:true,legend:{orientation:'h',y:-.28,font:{size:11},itemclick:'toggle',itemdoubleclick:'toggleothers'},
+      font:{family:'Inter, system-ui, Arial, sans-serif',color:'#40566c'},colorway:colors,separators:',.',hovermode:'closest',hoverlabel:{font:{size:12}},
+      paper_bgcolor:'#fff',plot_bgcolor:'#fff',...extra};
+    layout.xaxis={...axis(x),...extra.xaxis};layout.yaxis={...axis(y),...extra.yaxis};
+    Plotly.react('cl-' + id, traces, layout, {responsive:true,displaylogo:false,scrollZoom:false,
+      modeBarButtonsToRemove:['select2d','lasso2d'],toImageButtonOptions:{format:'png',filename:`nba-${id}`,scale:2}})
+      .catch(()=>{$(id).textContent='Não foi possível desenhar este gráfico. Consulte a tabela correspondente ou tente novamente.';$(id).classList.add('plot-error');});
+  }
+  function renderHighlights() {
+    const profiles=data.profiles.filter(p=>p.cluster>=0);
+    const cards=[['PTS','Maior pontuação'],['AST','Mais assistências'],['REB','Mais rebotes'],['FG3M','Mais cestas de três'],['PF','Mais faltas']].map(([metric,title])=>{
+      const ids=data.highlights[metric],p=profiles.find(p=>ids.includes(p.cluster));
+      return `<article class="insight-card" style="--accent:${p?color(p.cluster):'#697887'}"><h4>${title}</h4><strong>${p?ids.map(cluster).join(' · '):'Sem grupo'}</strong><p>${p?`${f(p.means[metric])} ${esc(metrics[metric].toLowerCase())} por jogo, em média.`:'Nenhum cluster formado nesta configuração.'}</p></article>`;
+    });
+    cards.push(`<article class="insight-card" style="--accent:#287f5c"><h4>Perfil mais equilibrado</h4><strong>${data.balanced.length?data.balanced.map(cluster).join(' · '):'Sem grupo'}</strong><p>${data.balanced.length?`Mais próximo da média nas sete variáveis. Distância RMS: ${f(data.balanced_distance)}; menor é mais próximo.`:'Ajuste o raio ou o mínimo de observações do DBSCAN.'}</p></article>`);
+    $('highlights').innerHTML=cards.join('');
+    const shortNames=names=>names.slice(0,4).map(esc).join(', ')+(names.length>4?` e mais ${names.length-4} equipes`: '');
+    const namedGroups=list=>list.length?list.map(p=>`${cluster(p.cluster)}${data.metadata.scope==='teams'?` (${shortNames(Object.keys(p.teams))})`:''}`).join('; '):'Nenhum grupo atende ao critério nesta configuração';
+    const pairs=new Map();data.team_profiles.forEach(t=>t.nearest.forEach(n=>{const key=[t.team,n.team].sort().join('|');if(!pairs.has(key))pairs.set(key,{a:t.team,b:n.team,distance:n.distance});}));
+    const closest=[...pairs.values()].sort((a,b)=>a.distance-b.distance).slice(0,3);
+    const offense=profiles.filter(p=>p.standardized.PTS>0&&(p.standardized.AST>0||p.standardized.FG3M>0));
+    const defense=profiles.filter(p=>p.standardized.STL>0&&p.standardized.BLK>0);
+    const unusual=profiles.filter(p=>p.balance_distance>=1);
+    const correlation=data.pts_ast_correlation;
+    const scope=data.metadata.scope==='teams'?'médias das equipes':'partidas do recorte';
+    const answers=[
+      ['Quais equipes têm perfis semelhantes?',closest.length?closest.map(p=>`${esc(p.a)} e ${esc(p.b)} (distância ${f(p.distance)})`).join('; ')+'. São os pares mais próximos nas sete variáveis padronizadas.':'Não há pares de equipes disponíveis.'],
+      ['Existem perfis ofensivamente semelhantes?',`${namedGroups(offense)}. Critério: pontos acima da média e assistências ou cestas de três também acima da média. A tabela de equipes detalha os vizinhos ofensivos.`],
+      ['Mais pontos acompanham mais assistências?',correlation==null?'A correlação não pode ser calculada neste recorte.':`Nas ${scope}, r = ${f(correlation)}: ${Math.abs(correlation)<.1?'associação linear muito pequena':correlation>0?'a associação observada é positiva':'a associação observada é negativa'}. Isso não vale obrigatoriamente para cada jogo e não estabelece causalidade. Compare também o r de cada equipe na tabela.`],
+      ['Quem se destaca em rebotes sem pontuação alta?',data.rebound_without_high_points.length?`${data.rebound_without_high_points.map(esc).join(', ')}. Rebotes acima da média entre equipes e pontos iguais ou abaixo dessa referência.`:'Nenhuma equipe satisfaz simultaneamente os dois critérios neste recorte: rebotes acima da média entre equipes e pontos iguais ou abaixo dela.'],
+      ['Há perfis defensivos, equilibrados ou atípicos?',`STL e BLK acima da média: ${namedGroups(defense)}. Mais próximo do perfil médio: ${data.balanced.map(cluster).join(', ')||'nenhum'}. Perfis atípicos (RMS ≥ 1): ${namedGroups(unusual)}. Roubos e tocos são indicadores parciais; não medem toda a defesa.`],
+      ['Os agrupamentos fazem sentido no basquete?',profiles.length?`${offense.length?'Há grupos com produção ofensiva acima da média.':'Nenhum grupo combina os critérios ofensivos adotados.'} ${data.silhouette==null?'A silhueta é indefinida nesta configuração.':`Silhueta ${f(data.silhouette)}: ${data.silhouette<.25?'há separação limitada e os estilos se sobrepõem':'há separação geométrica que deve ser lida junto com os perfis'}.`} As médias e as partidas dão contexto aos rótulos; ritmo, adversário e pontos sofridos não foram controlados.`:'Todos os registros são ruído. Não há grupos esportivos para interpretar nesta configuração; isso não significa que os registros estejam errados.']
+    ];
+    $('answers').innerHTML=answers.map(([question,answer])=>`<article class="answer-card"><h4>${question}</h4><p>${answer}</p></article>`).join('');
+  }
+  function renderReport() {
+    const d = data, m = d.metadata;
+    $('summary').innerHTML = [['Observações',m.observations],['Registros de jogos',m.games],['Equipes',m.teams.length],['Clusters',d.clusters],['Ruído',d.noise],['Silhueta',f(d.silhouette)],['Cobertura',f(100*d.coverage)+'%']].map(([k,v])=>`<div class="stat"><small>${esc(k)}</small><strong>${v}</strong></div>`).join('');
+    $('data-note').textContent = `${m.scope_label}. Unidade: ${m.unit}. Período: ${date(m.start)} a ${date(m.end)}. Excluídos do cálculo: ${m.excluded}; datas ausentes/inválidas: ${m.invalid_dates} (fora apenas da evolução temporal). ${d.silhouette_reason || ''}`;
+    renderHighlights();
+    $('scaling').innerHTML = table(['Variável','Média de referência (por jogo)','Escala divisora (por jogo)'],Object.keys(metrics).map(v=>[esc(metrics[v]),f(m.means[v]),f(m.scales[v])]));
+    $('parameters').innerHTML = table(['Parâmetro','Valor'],Object.entries(d.params).map(([k,v])=>[esc(k),esc(v)]));
+    const notes = {
+      kmeans:'K escolhido pelo usuário; k-means++ distribui os centros iniciais. Vinte inicializações reduzem dependência de um único início; semente 42 fixa a aleatoriedade. A comparação abaixo justifica a escolha de K.',
+      hierarchical:'Ward une grupos pelo menor aumento da dispersão quadrática e requer distância euclidiana. K define o corte. Não usa inicialização aleatória, n_init ou semente.',
+      dbscan:'eps controla o raio em unidades padronizadas; min_samples exige suporte local contando o próprio ponto. K não se aplica. O raio inicial é exploratório e a comparação avalia sensibilidade a ele.',
+      gmm:'K define os componentes. Covariância diagonal reduz parâmetros no escopo de 30 equipes. Dez ajustes iniciados por K-Means e semente 42 permitem reprodução; regularização evita covariâncias singulares.',
+      spectral:'Até dez vizinhos formam o grafo local. K define os grupos finais; vinte inicializações de K-Means na representação espectral e semente 42 controlam a atribuição. A escolha de vizinhança é exploratória.'
+    };
+    $('parameter-note').textContent = notes[d.algorithm] + (d.iterations != null ? ` Iterações do ajuste escolhido: ${d.iterations}.` : '') + (d.converged != null ? ` EM convergiu: ${d.converged ? 'sim' : 'não'}.` : '');
+    $('warnings').textContent = d.warnings.length ? 'Alertas do ajuste: ' + d.warnings.join(' ') : '';
+    $('profiles').innerHTML = table(['Cluster','Observações',...Object.keys(metrics).map(v=>`${v} (média/jogo)`),'RMS padronizada'], d.profiles.map(p=>[cluster(p.cluster),p.size,...Object.keys(metrics).map(v=>f(p.means[v])),f(p.balance_distance)]));
+    $('interpretation').innerHTML = d.interpretation.map(t=>`<p>${esc(t)}</p>`).join('');
+    const priorTeam = $('team').value;
+    select('team',[['','Todas as equipes'],...m.teams.map(t=>[t,t])]);
+    if(m.teams.includes(priorTeam)) $('team').value = priorTeam;
+    const priorCluster=$('record-cluster').value;
+    select('record-cluster',[['','Todos os clusters'],...d.profiles.map(p=>[String(p.cluster),cluster(p.cluster)])]);
+    if(d.profiles.some(p=>String(p.cluster)===priorCluster))$('record-cluster').value=priorCluster;
+    $('team-profiles').innerHTML = table(['Equipe','Jogos','Média PTS','Média REB','Média AST','Distribuição nos clusters','Perfis mais próximos (distância)','Vizinhos ofensivos (distância)','r PTS × AST nas partidas'],d.team_profiles.map(t=>[
+      esc(t.team),t.games,f(t.means.PTS),f(t.means.REB),f(t.means.AST),Object.entries(t.distribution).map(([c,n])=>`${cluster(c)}: ${n}`).join('; '),
+      t.nearest.map(n=>`${esc(n.team)} (${f(n.distance)})`).join('; '),t.offensive_nearest.map(n=>`${esc(n.team)} (${f(n.distance)})`).join('; '),f(t.pts_ast_correlation)]));
+    $('team-note').textContent = `Equipes com média de rebotes acima da média entre equipes e pontuação igual ou abaixo dessa referência: ${d.rebound_without_high_points.join(', ') || 'nenhuma neste escopo'}. A composição dos clusters mostra semelhança relativa; rótulos ofensivo, equilibrado e defensivo são interpretações descritivas. Coerência esportiva exige considerar também a distribuição das partidas e as limitações dos indicadores.`;
+    renderVisuals();
+  }
+  function renderVisuals() {
+    if(!data) return;
+    const d=data, metric=$('metric').value, xMetric=$('x').value, team=$('team').value;
+    const rows=d.rows.filter(r=>!team || r.team===team), groups=[...new Set(rows.map(r=>r.cluster))].sort((a,b)=>a-b);
+    const profileMode=d.metadata.scope==='teams', units=unit(), label=`${metrics[metric]} (${units})`;
+    const by=c=>rows.filter(r=>r.cluster===c), titleSuffix=team || 'Todas as equipes';
+    $('view-note').textContent=`Visualização: ${titleSuffix}; ${rows.length} ${d.metadata.unit}. Configuração: ${d.name}, ${configLabel(d)}.`;
+    const quantile=(values,q)=>{const a=[...values].sort((a,b)=>a-b),pos=(a.length-1)*q,lo=Math.floor(pos);return a[lo]+(a[Math.ceil(pos)]-a[lo])*(pos-lo);};
+    $('selected-stats').innerHTML=table(['Cluster','N',`${metric}: média (${units})`,'Mediana','Desvio amostral','Q1','Q3','IQR'],groups.map(c=>{const a=by(c).map(r=>r[metric]),mu=mean(a),sd=a.length>1?Math.sqrt(a.reduce((s,v)=>s+(v-mu)**2,0)/(a.length-1)):null;return [cluster(c),a.length,f(mu),f(quantile(a,.5)),f(sd),f(quantile(a,.25)),f(quantile(a,.75)),f(quantile(a,.75)-quantile(a,.25))];}));
+    plot('scatter',groups.map(c=>({type:'scatter',mode:'markers',name:cluster(c),x:by(c).map(r=>r[xMetric]),y:by(c).map(r=>r[metric]),text:by(c).map(r=>esc(r.team)+(r.date?' · '+date(r.date):'')),marker:{color:color(c),size:profileMode?11:7,opacity:.75,line:{color:'#fff',width:.5}},hovertemplate:`%{text}<br>${xMetric}: %{x:.2f}<br>${metric}: %{y:.2f}<extra>%{fullData.name}</extra>`})),`Dispersão: ${xMetric} × ${metric}`,`${metrics[xMetric]} (${units})`,label);
+    $('scatter-note').textContent=`As cores representam o agrupamento nas sete variáveis; esta projeção mostra apenas ${xMetric} e ${metric}. Sobreposição no plano não prova identidade dos perfis completos. Correlação PTS × AST no escopo completo: r = ${f(d.pts_ast_correlation)}.`;
+    plot('box',groups.map(c=>({type:'box',name:cluster(c),y:by(c).map(r=>r[metric]),boxpoints:'outliers',boxmean:true,quartilemethod:'linear',marker:{color:color(c)}})),`Boxplot de ${metrics[metric]} por cluster`,'Cluster',label);
+    const averages=groups.map(c=>({c,n:by(c).length,v:mean(by(c).map(r=>r[metric]))})).sort((a,b)=>b.v-a.v);
+    $('box-note').textContent=averages.length?`No recorte visível, ${cluster(averages[0].c)} tem a maior média de ${metric}: ${f(averages[0].v)} (${averages[0].n} observações). A tabela apresenta quartis, mediana e IQR; grupos pequenos exigem cautela. Pontos além dos bigodes são extremos descritivos e permanecem no modelo.`:'Sem observações neste filtro.';
+    // Radar deslocado em +4: raio sempre não negativo, marcas mostram o z-score original.
+    const axes=Object.keys(metrics), offset=Math.max(4,Math.ceil(Math.max(...d.profiles.flatMap(p=>Object.values(p.standardized).map(Math.abs))))+1);
+    plot('radar',d.profiles.map(p=>({type:'scatterpolar',mode:'lines+markers',name:cluster(p.cluster),theta:[...axes,axes[0]],r:[...axes,axes[0]].map(v=>p.standardized[v]+offset),customdata:[...axes,axes[0]].map(v=>p.standardized[v]),line:{color:color(p.cluster)},hovertemplate:'%{theta}: z = %{customdata:.2f}<extra>%{fullData.name}</extra>'})),`Radar — perfis médios padronizados do escopo`,'','',{polar:{radialaxis:{range:[0,2*offset],tickvals:[0,offset-2,offset,offset+2,2*offset],ticktext:[-offset,-2,0,2,offset].map(String)},angularaxis:{direction:'clockwise'}}});
+    $('radar-note').textContent='Radar do escopo completo: eixos em desvios padrão (z, adimensional), com zero indicando a média de referência. A coordenada radial é deslocada para permitir valores negativos; marcas e tooltip mostram o z original. Picos em PTS, AST e FG3M descrevem produção ofensiva; STL e BLK são indicadores parciais de defesa, e PF elevado significa mais faltas.';
+    const allValues=rows.map(r=>r[metric]),lo=Math.min(...allValues),hi=Math.max(...allValues),width=profileMode?Math.max((hi-lo)/10,.1):Math.max(1,Math.ceil((hi-lo)/15));
+    plot('hist',groups.map(c=>({type:'histogram',name:cluster(c),x:by(c).map(r=>r[metric]),xbins:{start:lo-width/2,end:hi+width,size:width},opacity:.6,marker:{color:color(c)}})),`Histograma de ${metrics[metric]} por cluster`,label,profileMode?'Quantidade de equipes':'Quantidade de registros de jogos',{barmode:'overlay'});
+    $('hist-note').textContent=`Faixas comuns a todos os clusters, largura ${f(width)}. Barras mostram frequências absolutas, por isso grupos maiores podem ter barras mais altas; avalie junto com as contagens e boxplots. ${profileMode?'Neste modo, cada observação é uma média de equipe, não uma partida. Para a distribuição das partidas, escolha o escopo correspondente.':''}`;
+    const monthly=new Map();
+    const timeRows=profileMode?d.timeline.filter(r=>!team||r.team===team):rows.filter(r=>r.date).map(r=>({...r,month:r.date.slice(0,7),games:1}));
+    timeRows.forEach(r=>{const key=`${r.cluster}|${r.month}`;if(!monthly.has(key))monthly.set(key,{cluster:r.cluster,month:r.month,total:0,n:0});const a=monthly.get(key);a.total+=r[metric]*r.games;a.n+=r.games;});
+    const months=[...new Set(timeRows.map(r=>r.month))].sort();
+    plot('line',groups.map(c=>({type:'scatter',mode:'lines+markers',name:cluster(c),x:months,y:months.map(m=>{const a=monthly.get(`${c}|${m}`);return a?a.total/a.n:null;}),connectgaps:false,line:{color:color(c)}})),`Evolução mensal de ${metrics[metric]} por cluster`,'Mês (ano-mês)',`${metrics[metric]} (média por jogo)`,{xaxis:{title:'Mês (ano-mês)',type:'category'}});
+    $('line-note').textContent=profileMode?'Médias mensais dos jogos reais das equipes de cada cluster, ponderadas pelo número de partidas. O cluster de cada equipe é fixado pelo perfil médio de todo o período: as linhas mostram evolução de desempenho, não migração entre clusters nem previsão.':'Cada ponto é a média dos jogos atribuídos ao cluster naquele mês. O modelo usa todo o período: as linhas descrevem a evolução retrospectiva do desempenho, não uma previsão. Meses sem observações aparecem como lacunas.';
+    plot('count',groups.map(c=>({type:'bar',name:cluster(c),x:[cluster(c)],y:[by(c).length],marker:{color:color(c)},text:[String(by(c).length)],textposition:'auto'})),profileMode?'Quantidade de equipes por cluster':'Quantidade de registros de jogos por cluster','Cluster',profileMode?'Quantidade de equipes':'Quantidade de registros de jogos');
+    $('count-note').textContent=`Contagens no filtro atual: ${groups.map(c=>`${cluster(c)} = ${by(c).length}`).join('; ')}. Grupos de tamanhos muito diferentes podem indicar desequilíbrio; ruído não é contado como cluster.`;
+    $('game-count').hidden=!profileMode;$('game-count-note').hidden=!profileMode;
+    if(profileMode){
+      plot('game-count',groups.map(c=>({type:'bar',name:cluster(c),x:[cluster(c)],y:[by(c).reduce((s,r)=>s+r.games,0)],marker:{color:color(c)}})), 'Jogos das equipes de cada cluster','Cluster','Quantidade de registros de jogos');
+      $('game-count-note').textContent='Total de registros de jogos que compõem os perfis médios. Esse total complementa a contagem de equipes; o ajuste dá o mesmo peso a cada equipe, independentemente de quantos jogos disputou.';
+    }
+    recordPage=1;renderRecords();
+  }
+  function renderRecords() {
+    if(!data)return;
+    const team=$('team').value, selected=$('record-cluster').value;
+    const normalize=value=>String(value??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+    const search=normalize($('search').value.trim());
+    const rows=data.rows.filter(r=>(!team||r.team===team)&&(selected===''||String(r.cluster)===selected)&&normalize([r.team,r.matchup,r.id,date(r.date)].join(' ')).includes(search));
+    const pageSize=$('page-size').value==='all'?Math.max(rows.length,1):Number($('page-size').value);
+    const pages=Math.max(1,Math.ceil(rows.length/pageSize));recordPage=Math.min(Math.max(1,recordPage),pages);
+    const start=(recordPage-1)*pageSize, shown=rows.slice(start,start+pageSize), axes=Object.keys(metrics), profileMode=data.metadata.scope==='teams';
+    const heads=profileMode?['Equipe','Cluster','Jogos na média',...axes.map(v=>`${v} (média/jogo)`)]:['Equipe','Data','Jogo','Confronto','Cluster',...axes.map(v=>`${v} (por jogo)`)];
+    if(data.algorithm==='gmm')heads.push('Probabilidade máxima (%)');
+    $('records').innerHTML=shown.length?table(heads,shown.map(r=>{const badge=`<span class="cl-badge">${cluster(r.cluster)}</span>`;const base=profileMode?[esc(r.team),badge,r.games]:[esc(r.team),esc(date(r.date)),esc(r.id),esc(r.matchup),badge];base.push(...axes.map(v=>f(r[v])));if(data.algorithm==='gmm')base.push(f(100*r.confidence));return base;})):'<p class="empty-state">Nenhum registro corresponde à busca e aos filtros. Limpe a busca ou selecione outro cluster.</p>';
+    $('record-count').textContent=rows.length?`${start+1}–${Math.min(start+pageSize,rows.length)} de ${rows.length} registros · página ${recordPage} de ${pages}`:'0 registros encontrados';
+    $('prev').disabled=recordPage===1;$('next').disabled=recordPage===pages;
+  }
+  function renderComparison() {
+    const d=comparison;
+    $('best').innerHTML=d.best?`<span class="section-kicker">Configuração de referência · ${esc($('scope').selectedOptions[0].textContent)}</span><h3>${esc(d.best.name)} · ${esc(configLabel(d.best))}</h3><p>Silhueta <strong>${f(d.best.silhouette)}</strong> · cobertura <strong>${f(100*d.best.coverage)}%</strong>. Maior silhueta entre os ajustes sem alertas que incluem todas as observações. ${d.best.silhouette<.25?'A separação é limitada; interprete os grupos como tendências sobrepostas.':'Confira a coerência dos grupos nas médias e distribuições.'}</p><button id="cl-open-best" class="cl-button primary" type="button">Explorar esta configuração</button>`:'<h3>Sem recomendação automática</h3><p>Nenhuma configuração satisfez os critérios de silhueta, cobertura integral e ausência de alertas. Consulte os diagnósticos abaixo.</p>';
+    if(d.best)$('open-best').addEventListener('click',()=>openConfiguration(d.best));
+    $('comparison-table').innerHTML=table(['Algoritmo','Configuração','Clusters obtidos','Silhueta','Cobertura (%)','Ruído','Inércia','BIC','AIC','Diagnóstico','Inspecionar'],d.configurations.map((r,i)=>[
+      esc(r.name),esc(configLabel(r)),r.clusters,f(r.silhouette),f(100*r.coverage),r.noise,f(r.inertia),f(r.bic),f(r.aic),esc(r.silhouette_reason||r.warnings.join(' ')||(r.converged===false?'EM não convergiu':'Sem alertas')),
+      `<button type="button" class="cl-button" data-config="${i}">Ver grupos</button>`]));
+    $('comparison-table').querySelectorAll('button').forEach(button=>button.addEventListener('click',()=>openConfiguration(d.configurations[Number(button.dataset.config)])));
+    const names=[...new Set(d.configurations.filter(r=>r.k).map(r=>r.name))];
+    plot('k-chart',names.map(name=>({type:'scatter',mode:'lines+markers',name,x:[2,3,4],y:[2,3,4].map(k=>d.configurations.find(r=>r.name===name&&r.k===k)?.silhouette??null),connectgaps:false})), 'Comparação de K = 2, 3 e 4','K (quantidade de clusters)','Silhouette Score (adimensional)',{xaxis:{title:'K (quantidade de clusters)',tickvals:[2,3,4]},yaxis:{title:'Silhouette Score (adimensional)',range:[-1,1]}});
+    $('k-note').textContent='Cada linha compara o mesmo algoritmo sobre as mesmas observações. Valores mais altos indicam separação geométrica maior; consulte os valores com duas casas na tabela. A diferença entre configurações pode ser pequena mesmo quando existe uma vencedora numérica.';
+    const db=d.configurations.filter(r=>r.algorithm==='dbscan');
+    plot('dbscan-chart',[{type:'bar',name:'Silhueta (sem ruído)',x:db.map(r=>r.eps),y:db.map(r=>r.silhouette)},{type:'scatter',mode:'lines+markers',name:'Cobertura (%)',x:db.map(r=>r.eps),y:db.map(r=>100*r.coverage),yaxis:'y2'}], 'DBSCAN — sensibilidade ao raio eps','eps (distância padronizada)','Silhouette Score (adimensional)',{yaxis:{title:'Silhouette Score',range:[-1,1]},yaxis2:{title:'Cobertura (%)',overlaying:'y',side:'right',range:[0,105]},margin:{t:75,b:85,l:80,r:80}});
+    $('dbscan-note').textContent='Aumentar eps pode conectar regiões e reduzir ruído, mas também unir todos os registros. Barra ausente indica silhueta indefinida, não zero. Uma silhueta alta com baixa cobertura descreve somente uma parte dos dados.';
+    $('recommendations').innerHTML=d.recommendations.map(r=>`<p><strong>${esc(r.name)}:</strong> ${r.best?`${esc(configLabel(r.best))}, silhueta ${f(r.best.silhouette)}, cobertura ${f(100*r.best.coverage)}%. `:''}${esc(r.reason)}</p>`).join('');
+    $('conclusion').textContent=d.best?`Escolheríamos ${d.best.name}, ${configLabel(d.best)}, como configuração exploratória de referência neste escopo: apresentou a maior silhueta (${f(d.best.silhouette)}) entre ajustes sem alertas que incluem 100% das observações. ${d.best.silhouette<.25?'O valor é baixo (inferior a 0,25), sugerindo separação limitada; os perfis devem ser apresentados como tendências sobrepostas.':'A separação deve ser confrontada com as médias dos clusters, seus tamanhos e os perfis esportivos.'} A comparação não valida causalidade nem identifica um melhor time.`:'Não há configuração sem alertas, com silhueta válida e cobertura integral para uma recomendação geral. Inspecione os diagnósticos e os perfis antes de escolher.';
+    $('criterion').textContent=d.criterion;
+    $('agreement').innerHTML=table(['Algoritmo A','Algoritmo B','Observações em comum sem ruído','ARI'],d.agreement.map(r=>[esc(r.a),esc(r.b),r.observations,f(r.ari)]));
+  }
+  function openConfiguration(r) {
+    $('algorithm').value=r.algorithm;if(r.k)$('k').value=r.k;if(r.eps)$('eps').value=r.eps;if(r.min_samples)$('min').value=r.min_samples;
+    controls();load();document.getElementById('agrupamentos').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+  }
+  function showComparison() {
+    $('comparison-result').hidden=false;renderComparison();$('comparison-status').textContent='Comparação atualizada para o recorte selecionado.';
+  }
+  async function load() {
+    controls();
+    if(!$('eps').checkValidity()||!$('min').checkValidity()) {
+      ++version;if(controller)controller.abort();$('result').hidden=true;$('comparison-result').hidden=true;
+      status('Informe eps entre 0,1 e 10 e min_samples inteiro entre 2 e 50.','error');return;
+    }
+    const current=++version; if(controller)controller.abort();controller=new AbortController();const signal=controller.signal;
+    comparisonFailed=false;status('Calculando os perfis. Você pode ajustar os filtros enquanto aguarda…','loading');$('result').hidden=true;
+    const query=params(), key=[query.get('scope'),query.get('eps'),query.get('min_samples')].join('|');
+    const needsComparison=key!==comparisonKey||!comparison;
+    if(needsComparison){$('comparison-result').hidden=true;$('comparison-status').textContent='Comparando os cinco algoritmos; a primeira execução pode levar alguns segundos…';}
+    else showComparison();
+    const reportTask=request('/api/clustering?'+query,signal).then(r=>{if(current!==version)return;data=r;$('result').hidden=false;renderReport();status('Análise atualizada. Explore os destaques e os gráficos abaixo.');}).catch(e=>{if(e.name!=='AbortError'&&current===version){$('result').hidden=true;status('Não foi possível calcular: '+e.message,'error');}});
+    const comparisonTask=needsComparison?request('/api/clustering/comparison?'+query,signal).then(r=>{if(current!==version)return;comparison=r;comparisonKey=key;showComparison();}).catch(e=>{if(e.name!=='AbortError'&&current===version){comparisonFailed=true;$('comparison-result').hidden=true;$('comparison-status').textContent='Não foi possível comparar: '+e.message;$('retry').hidden=false;}}):Promise.resolve();
+    await Promise.all([reportTask,comparisonTask]);
+  }
+  async function initClustering() {
+    const o=await request('/api/clustering/options');metrics=o.metrics;select('scope',Object.entries(o.scopes));$('scope').value='group';select('algorithm',Object.entries(o.algorithms));$('algorithm').value='kmeans';select('metric',Object.entries(metrics));$('metric').value='PTS';select('x',Object.entries(metrics));$('x').value='AST';
+    ['scope','algorithm','k','eps','min'].forEach(id=>$(id).addEventListener('change',load));
+    ['team','metric','x'].forEach(id=>$(id).addEventListener('change',renderVisuals));
+    ['record-cluster','page-size'].forEach(id=>$(id).addEventListener('change',()=>{recordPage=1;renderRecords();}));
+    $('search').addEventListener('input',()=>{recordPage=1;renderRecords();});
+    $('prev').addEventListener('click',()=>{recordPage--;renderRecords();});$('next').addEventListener('click',()=>{recordPage++;renderRecords();});
+    $('retry').addEventListener('click',load);
+    $('reset').addEventListener('click',()=>{$('scope').value='group';$('algorithm').value='kmeans';$('k').value='3';$('eps').value='1.5';$('min').value='5';$('team').value='';$('metric').value='PTS';$('x').value='AST';$('record-cluster').value='';$('search').value='';$('page-size').value='25';load();});
+    await load();
+  }
+  initClustering().catch(e=>{status('Não foi possível carregar as opções. Recarregue a página para tentar novamente. '+e.message,'error');$('retry').hidden=true;});
+})();
+</script>
