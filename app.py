@@ -24,7 +24,11 @@ def clean(obj):
     return obj
 
 @app.route('/')
-def index():return render_template('index.html',teams=TEAMS,metrics=METRICS)
+def index():return render_template('index.html',teams=TEAMS,metrics=METRICS,project_two=False)
+
+@app.route('/projeto-2')
+def project_two():
+    return render_template('index.html', teams=TEAMS, metrics=METRICS, project_two=True)
 
 @app.route('/api/overview')
 def overview():

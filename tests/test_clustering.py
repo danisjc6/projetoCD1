@@ -127,16 +127,57 @@ class ClusteringTest(unittest.TestCase):
         self.assertTrue(np.isfinite(x).all())
         self.assertTrue(np.isinf(bad.loc[0, 'PTS']))
 
-    def test_page_preserves_old_sections_and_adds_project_two(self):
+    def test_original_page_preserves_sections_and_links_to_project_two(self):
         page = self.client.get('/').get_data(as_text=True)
-        for anchor in ('base', 'estatisticas', 'anomalias', 'sintese', 'agrupamentos',
-                       'comparacao-clusters', 'teoria-clusters', 'cl-scatter', 'cl-box',
-                       'cl-radar', 'cl-hist', 'cl-line', 'cl-count', 'cl-k-chart'):
+        for anchor in ('base', 'estatisticas', 'graficos', 'anomalias', 'concordancia',
+                       'critica', 'comparativos', 'sintese', 'metodologia'):
             self.assertIn(f'id="{anchor}"', page)
+        self.assertIn('href="/projeto-2">Projeto 2</a>', page)
+        self.assertNotIn('id="agrupamentos"', page)
+        self.assertNotIn('function initClustering', page)
+        self.assertIn('async function loadQuality', page)
         self.assertNotIn('{% include', page)
-        self.assertNotIn('Projeto 2', page)
-        self.assertNotIn('Projetos 1 e 2', page)
+
+    def test_project_two_page_contains_only_its_analysis(self):
+        response = self.client.get('/projeto-2')
+        self.assertEqual(response.status_code, 200)
+        page = response.get_data(as_text=True)
+        for anchor in ('agrupamentos', 'comparacao-clusters', 'teoria-clusters',
+                       'cl-scatter', 'cl-box', 'cl-radar', 'cl-hist', 'cl-line',
+                       'cl-count', 'cl-k-chart'):
+            self.assertIn(f'id="{anchor}"', page)
+        for anchor in ('base', 'estatisticas', 'anomalias', 'sintese', 'metodologia'):
+            self.assertNotIn(f'id="{anchor}"', page)
+        self.assertIn('href="/projeto-2" aria-current="page">Projeto 2</a>', page)
+        self.assertIn('href="/">Projeto 1</a>', page)
+        self.assertIn('Partes do Projeto 2', page)
+        self.assertNotIn('async function loadQuality', page)
+        self.assertIn('function initClustering', page)
+        self.assertNotIn('{% include', page)
         self.assertEqual(self.client.get('/api/clustering/options').status_code, 200)
+
+    def test_navigation_targets_exist_on_each_page(self):
+        from html.parser import HTMLParser
+
+        class NavigationParser(HTMLParser):
+            def __init__(self):
+                super().__init__()
+                self.ids = []
+                self.anchors = []
+
+            def handle_starttag(self, tag, attrs):
+                attrs = dict(attrs)
+                if 'id' in attrs:
+                    self.ids.append(attrs['id'])
+                if tag == 'a' and attrs.get('href', '').startswith('#'):
+                    self.anchors.append(attrs['href'][1:])
+
+        for route in ('/', '/projeto-2'):
+            with self.subTest(route=route):
+                parser = NavigationParser()
+                parser.feed(self.client.get(route).get_data(as_text=True))
+                self.assertEqual(len(parser.ids), len(set(parser.ids)))
+                self.assertTrue(set(parser.anchors).issubset(parser.ids))
 
 
 if __name__ == '__main__':

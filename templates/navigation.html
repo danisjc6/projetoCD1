@@ -1,8 +1,17 @@
+<nav class="project-switch" aria-label="Escolha do projeto">
+  <a href="{{ url_for('index') }}"{% if not project_two %} aria-current="page"{% endif %}>Projeto 1</a>
+  <a href="{{ url_for('project_two') }}"{% if project_two %} aria-current="page"{% endif %}>Projeto 2</a>
+</nav>
 <nav class="site-nav" aria-label="Navegação por tema" data-expanded="false">
   <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation-topics">
     <svg class="menu-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16"/></svg> Menu de análises <span class="menu-toggle-label">Abrir</span>
   </button>
   <div class="nav-items" id="navigation-topics">
+    {% if project_two %}
+    <a class="nav-section-link" href="#agrupamentos">Perfis, gráficos e interpretações</a>
+    <a class="nav-section-link" href="#comparacao-clusters">Comparação e conclusão</a>
+    <a class="nav-section-link" href="#teoria-clusters">Teoria dos cinco algoritmos</a>
+    {% else %}
     <details class="nav-group">
       <summary>Dados e estatísticas <svg class="nav-chevron" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="m5 7.5 5 5 5-5"/></svg></summary>
       <div class="nav-dropdown">
@@ -30,24 +39,22 @@
       </div>
     </details>
     <details class="nav-group">
-      <summary>Perfis e agrupamentos <svg class="nav-chevron" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="m5 7.5 5 5 5-5"/></svg></summary>
-      <div class="nav-dropdown">
-        <p>Descubra padrões nas partidas e equipes.</p>
-        <a href="#agrupamentos"><span class="nav-number">10</span><span>Clusters, perfis e gráficos</span></a>
-        <a href="#comparacao-clusters"><span class="nav-number">11</span><span>Comparação dos cinco métodos</span></a>
-      </div>
-    </details>
-    <details class="nav-group">
       <summary>Fundamentos <svg class="nav-chevron" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="m5 7.5 5 5 5-5"/></svg></summary>
       <div class="nav-dropdown">
         <p>Entenda os critérios usados na análise.</p>
         <a href="#metodologia"><span class="nav-number">09</span><span>Metodologia estatística</span></a>
-        <a href="#teoria-clusters"><span class="nav-number">12</span><span>Teoria dos algoritmos</span></a>
       </div>
     </details>
+    {% endif %}
   </div>
 </nav>
 <style>
+.project-switch{display:flex;gap:8px;margin-top:22px}
+.project-switch a{padding:10px 20px;border:1px solid #526e8c;border-radius:8px;color:#e0eaf5;background:transparent;font-size:15px;font-weight:650;text-decoration:none}
+.project-switch a:hover{background:#ffffff12}
+.project-switch a[aria-current="page"]{background:#edf5ff;color:#152c48;border-color:#edf5ff}
+.site-nav .nav-section-link{display:flex;align-items:center;min-height:46px;padding:12px 14px;color:#e0eaf5;background:transparent;border-radius:8px;font-size:14px;font-weight:600}
+.site-nav .nav-section-link:hover,.site-nav .nav-section-link[aria-current="location"]{background:#ffffff12;color:#fff}
 .site-nav{display:block;position:relative;margin-top:24px;border-top:1px solid #ffffff24;padding-top:8px;z-index:5}
 .site-nav .nav-items{display:flex;align-items:stretch;gap:6px;flex-wrap:wrap}
 .site-nav .nav-group{position:relative;border:0;padding:0;margin:0;background:none}

@@ -1,6 +1,6 @@
 <section id="agrupamentos" class="panel">
 <span class="section-kicker">De estatísticas individuais a perfis semelhantes</span>
-<h2>10. Padrões de jogo e perfis das equipes</h2>
+<h2>1. Padrões de jogo e perfis das equipes</h2>
 <p>Quais partidas se parecem? Quais equipes têm características em comum? Os agrupamentos reúnem observações semelhantes em <strong>pontos, rebotes, assistências, roubos, tocos, faltas e cestas de três</strong>. Compare cinco métodos para reconhecer perfis ofensivos, equilibrados e atípicos na mesma base de dados.</p>
 <div class="analysis-steps"><div><b>1. Escolha o recorte</b><span>Partidas de Lakers e Nuggets, todas as partidas ou médias das equipes.</span></div><div><b>2. Explore os perfis</b><span>Veja os destaques, filtre uma equipe e compare as distribuições.</span></div><div><b>3. Compare os métodos</b><span>Consulte a silhueta e a justificativa da configuração escolhida.</span></div></div>
 <div class="filter-card">
@@ -60,7 +60,7 @@
 </div>
 </section>
 <section id="comparacao-clusters" class="panel">
-<h2>11. Comparação das configurações e conclusão</h2>
+<h2>2. Comparação das configurações e conclusão</h2>
 <p>Os cinco algoritmos usam as mesmas observações do escopo selecionado. K-Means, Hierárquico, GMM e Spectral são comparados com K = 2, 3 e 4. DBSCAN não recebe K: comparamos eps em 75%, 100% e 125% do raio informado (limitado a 0,1–10), mantendo min_samples. Cada linha pode ser aberta para inspecionar seus grupos e gráficos.</p>
 <p id="cl-comparison-status" role="status" aria-live="polite">Aguardando cálculo…</p>
 <div id="cl-comparison-result" hidden>
@@ -77,7 +77,7 @@
 </div>
 </section>
 <section id="teoria-clusters" class="panel">
-<h2>12. Fundamentos dos cinco algoritmos</h2>
+<h2>3. Fundamentos dos cinco algoritmos</h2>
 <details open><summary>K-Means: centroides, distância, custo e convergência</summary>
 <p>Um centroide é a média vetorial das observações de um cluster: μₖ = (1 / nₖ) Σ xᵢ. A distância euclidiana é d(x, μ) = √Σⱼ(xⱼ − μⱼ)², calculada nas sete variáveis padronizadas. Cada observação vai para o centroide mais próximo; em seguida, recalculam-se as médias de cada grupo. As etapas se repetem até estabilização dos rótulos ou deslocamento dos centros abaixo da tolerância, respeitando o limite de iterações.</p>
 <p>A função de custo é J = Σₖ Σᵢ∈Cₖ ‖xᵢ − μₖ‖² (inércia). A inicialização muda o ponto de partida e pode levar a mínimos locais diferentes. Usamos init = k-means++ para distribuir os centros iniciais, n_init = 20 para comparar vinte inicializações e random_state = 42 para reprodução. n_clusters recebe o K escolhido (2, 3 ou 4); max_iter = 300 e tol = 0,0001 limitam o processo. Grupos aproximadamente compactos são uma hipótese útil, mas não garantida.</p>
