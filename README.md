@@ -1,4 +1,4 @@
-# Projeto 1 — Laboratório de Ciência de Dados
+# Análise da NBA — Laboratório de Ciência de Dados
 
 **Grupo 1 | Análise Exploratória de Dados — NBA**
 
@@ -9,6 +9,10 @@ Este projeto foi desenvolvido para a disciplina de **Laboratório de Ciência de
 A aplicação consiste em um dashboard web interativo, desenvolvido em Python com Flask, que permite visualizar estatísticas, avaliar a qualidade dos dados, identificar valores atípicos (*outliers*) e comparar o desempenho das equipes.
 
 As análises são realizadas por equipe e por variável, preservando as observações originais.
+
+A análise de padrões está integrada ao mesmo dashboard, nas seções **Perfis e agrupamentos**, **Comparação dos métodos** e **Teoria dos algoritmos**. Implementa K-Means, Hierarchical Clustering (Ward), DBSCAN, GMM e Spectral Clustering nas sete variáveis originais. Os escopos incluem partidas de Lakers e Nuggets, partidas de todos os times e perfis médios por equipe, sempre usando o mesmo CSV. Há seleção de K = 2, 3 e 4 (ou eps/min_samples no DBSCAN), gráficos interativos, silhueta, comparação de configurações e interpretação dos resultados.
+
+Após instalar `requirements.txt`, o comando único de execução continua sendo `python app.py`. Acesse **http://127.0.0.1:5000**. A execução local é a alternativa de entrega prevista no enunciado; os gráficos usam Plotly via CDN e precisam de internet. Não é necessário um relatório separado.
 
 ## 2. Objetivos
 
@@ -26,7 +30,7 @@ As análises são realizadas por equipe e por variável, preservando as observa�
 
 **Unidade de análise:** uma observação corresponde às estatísticas de uma equipe em um jogo.
 
-O conjunto original é preservado, e o processamento seleciona exclusivamente os registros das duas equipes do Grupo 1.
+O conjunto original é preservado. A exploração descritiva mantém o recorte de Lakers e Nuggets; os agrupamentos permitem analisar esse recorte, todas as partidas ou os perfis médios de todas as equipes.
 
 ### Variáveis analisadas
 
