@@ -7,9 +7,11 @@ from data_quality import audit
 from outlier_interpretation import interpret_outliers
 from statistical_synthesis import synthesize
 from analytics import TEAMS, METRICS, load_data, describe, quality, detectors, dictionary
+from clustering import ClusteringAnalysis, ALGORITHMS, SCOPES
 
 app=Flask(__name__)
 raw,df=load_data(Path(__file__).parent/'data/stats_times_regular_final.csv')
+clustering_analysis = ClusteringAnalysis(raw)
 
 def clean(obj):
     if isinstance(obj,dict):return {str(k):clean(v) for k,v in obj.items()}
@@ -17,11 +19,16 @@ def clean(obj):
     if isinstance(obj,tuple):return [clean(v) for v in obj]
     if isinstance(obj,pd.Timestamp):return obj.isoformat()
     if hasattr(obj,'item'):return clean(obj.item())
-    if isinstance(obj,float) and (pd.isna(obj) or obj==float('inf')):return None
+    if obj is pd.NaT:return None
+    if isinstance(obj,float) and not np.isfinite(obj):return None
     return obj
 
 @app.route('/')
-def index():return render_template('index.html',teams=TEAMS,metrics=METRICS)
+def index():return render_template('index.html',teams=TEAMS,metrics=METRICS,project_two=False)
+
+@app.route('/projeto-2')
+def project_two():
+    return render_template('index.html', teams=TEAMS, metrics=METRICS, project_two=True)
 
 @app.route('/api/overview')
 def overview():
@@ -85,5 +92,36 @@ def statistical_synthesis():
 @app.route('/api/summary')
 def summary():
     return jsonify(clean({'cv':{m:{t:describe(df,t,m)['cv'] for t in TEAMS} for m in METRICS},'iqr':{m:{t:describe(df,t,m)['iqr'] for t in TEAMS} for m in METRICS},'skew':{m:{t:describe(df,t,m)['assimetria'] for t in TEAMS} for m in METRICS}}))
+
+@app.route('/api/clustering/options')
+def clustering_options():
+    return jsonify({'algorithms': ALGORITHMS, 'scopes': SCOPES, 'metrics': METRICS})
+
+def clustering_parameters():
+    scope = request.args.get('scope', 'group')
+    algorithm = request.args.get('algorithm', 'kmeans')
+    k = int(request.args.get('k', '3'))
+    eps = float(request.args.get('eps', '1.5'))
+    minimum = int(request.args.get('min_samples', '5'))
+    if scope not in SCOPES or algorithm not in ALGORITHMS or k not in (2, 3, 4):
+        raise ValueError('Escopo, algoritmo ou K inválido. K deve ser 2, 3 ou 4.')
+    if not np.isfinite(eps) or not .1 <= eps <= 10 or not 2 <= minimum <= 50:
+        raise ValueError('eps deve estar entre 0,1 e 10; min_samples deve estar entre 2 e 50.')
+    return scope, algorithm, k, eps, minimum
+
+@app.route('/api/clustering')
+def clustering_report():
+    try:
+        return jsonify(clean(clustering_analysis.report(*clustering_parameters())))
+    except ValueError as exc:
+        return jsonify({'error': str(exc)}), 400
+
+@app.route('/api/clustering/comparison')
+def clustering_comparison():
+    try:
+        scope, _, _, eps, minimum = clustering_parameters()
+        return jsonify(clean(clustering_analysis.compare(scope, eps, minimum)))
+    except ValueError as exc:
+        return jsonify({'error': str(exc)}), 400
 
 if __name__=='__main__':app.run(host='0.0.0.0',port=5000,debug=False)

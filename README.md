@@ -1,4 +1,4 @@
-# Projeto 1 — Laboratório de Ciência de Dados
+# Análise da NBA — Laboratório de Ciência de Dados
 
 **Grupo 1 | Análise Exploratória de Dados — NBA**
 
@@ -9,6 +9,12 @@ Este projeto foi desenvolvido para a disciplina de **Laboratório de Ciência de
 A aplicação consiste em um dashboard web interativo, desenvolvido em Python com Flask, que permite visualizar estatísticas, avaliar a qualidade dos dados, identificar valores atípicos (*outliers*) e comparar o desempenho das equipes.
 
 As análises são realizadas por equipe e por variável, preservando as observações originais.
+
+A navegação separa **Projeto 1** (`/`), com as nove seções da análise original, e **Projeto 2** (`/projeto-2`), dedicado à avaliação dos agrupamentos. O Projeto 2 apresenta perfis, gráficos, interpretações, comparação e teoria de K-Means, Hierarchical Clustering (Ward), DBSCAN, GMM e Spectral Clustering nas sete variáveis originais. Os escopos incluem partidas de Lakers e Nuggets, partidas de todos os times e perfis médios por equipe, sempre usando o mesmo CSV. Há seleção de K = 2, 3 e 4 (ou eps/min_samples no DBSCAN), silhueta e justificativa das configurações.
+
+Após instalar `requirements.txt`, o comando único de execução continua sendo `python app.py`. Acesse **http://127.0.0.1:5000**. A execução local é a alternativa de entrega prevista no enunciado; os gráficos usam Plotly via CDN e precisam de internet. Não é necessário um relatório separado.
+
+Para avaliar apenas o Projeto 2, abra **http://127.0.0.1:5000/projeto-2** ou clique em **Projeto 2** no topo do sistema. A página reúne as três partes do enunciado e permite voltar ao Projeto 1 pelo mesmo menu.
 
 ## 2. Objetivos
 
@@ -26,7 +32,7 @@ As análises são realizadas por equipe e por variável, preservando as observa�
 
 **Unidade de análise:** uma observação corresponde às estatísticas de uma equipe em um jogo.
 
-O conjunto original é preservado, e o processamento seleciona exclusivamente os registros das duas equipes do Grupo 1.
+O conjunto original é preservado. A exploração descritiva mantém o recorte de Lakers e Nuggets; os agrupamentos permitem analisar esse recorte, todas as partidas ou os perfis médios de todas as equipes.
 
 ### Variáveis analisadas
 
