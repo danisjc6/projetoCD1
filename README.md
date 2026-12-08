@@ -338,7 +338,7 @@ http://127.0.0.1:5000/api/feature-selection?team=Denver%20Nuggets&target=PTS&hyb
 
 ## 9. Testes automatizados
 
-Os testes utilizam `unittest` e verificam funcionalidades da aplicação, incluindo endpoints de análise, filtros por equipe e variável, comparação de outliers, interpretação, síntese estatística e agrupamentos.
+Os testes utilizam `unittest` e verificam funcionalidades da aplicação, incluindo endpoints de análise, filtros por equipe e variável, comparação de outliers, interpretação, síntese estatística e agrupamentos. O módulo `tests/test_feature_selection.py` cobre a página e as opções da Entrega 3, os rankings e Top 3/5/10, a composição selecionável do híbrido, diagnósticos, exclusão de variáveis com vazamento direto, filtros inválidos e preservação do conjunto de dados compartilhado.
 
 Na pasta principal do projeto, execute:
 
