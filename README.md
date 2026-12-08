@@ -1,22 +1,28 @@
 # Análise da NBA — Laboratório de Ciência de Dados
 
-**Grupo 1 | Análise Exploratória de Dados — NBA**
+**Grupo 1 | Projetos 1, 2 e 3 — Análise de Dados da NBA**
 
 ## 1. Apresentação
 
-Este projeto foi desenvolvido para a disciplina de **Laboratório de Ciência de Dados**, com o objetivo de realizar uma análise exploratória e estatística das equipes **Los Angeles Lakers** e **Denver Nuggets**, utilizando o conjunto de dados `stats_times_regular_final.csv`.
+O **Projeto 1** foi desenvolvido para a disciplina de **Laboratório de Ciência de Dados**, com o objetivo de realizar uma análise exploratória e estatística das equipes **Los Angeles Lakers** e **Denver Nuggets**, utilizando o conjunto de dados `stats_times_regular_final.csv`.
 
-A aplicação consiste em um dashboard web interativo, desenvolvido em Python com Flask, que permite visualizar estatísticas, avaliar a qualidade dos dados, identificar valores atípicos (*outliers*) e comparar o desempenho das equipes.
+A aplicação consiste em um dashboard web interativo, desenvolvido em Python com Flask. O Projeto 1 explora estatísticas de Lakers e Nuggets; o Projeto 2 compara agrupamentos; e o Projeto 3 ordena variáveis associadas a um alvo escolhido. O sistema também apresenta qualidade dos dados, valores atípicos (*outliers*), gráficos e interpretações.
 
 As análises são realizadas por equipe e por variável, preservando as observações originais.
 
-A navegação separa **Projeto 1** (`/`), com as nove seções da análise original, e **Projeto 2** (`/projeto-2`), dedicado à avaliação dos agrupamentos. O Projeto 2 apresenta perfis, gráficos, interpretações, comparação e teoria de K-Means, Hierarchical Clustering (Ward), DBSCAN, GMM e Spectral Clustering nas sete variáveis originais. Os escopos incluem partidas de Lakers e Nuggets, partidas de todos os times e perfis médios por equipe, sempre usando o mesmo CSV. Há seleção de K = 2, 3 e 4 (ou eps/min_samples no DBSCAN), silhueta e justificativa das configurações.
+A navegação reúne três páginas: **Projeto 1** (`/`), com as nove seções da análise exploratória; **Projeto 2** (`/projeto-2`), com agrupamentos; e **Projeto 3** (`/projeto-3`), com seleção de variáveis.
 
 Após instalar `requirements.txt`, o comando único de execução continua sendo `python app.py`. Acesse **http://127.0.0.1:5000**. A execução local é a alternativa de entrega prevista no enunciado; os gráficos usam Plotly via CDN e precisam de internet. Não é necessário um relatório separado.
 
-Para avaliar apenas o Projeto 2, abra **http://127.0.0.1:5000/projeto-2** ou clique em **Projeto 2** no topo do sistema. A página reúne as três partes do enunciado e permite voltar ao Projeto 1 pelo mesmo menu.
+### Mapa das páginas
 
-## 2. Objetivos
+| Página | Rota | Conteúdo |
+|---|---|---|
+| Projeto 1 | `/` | Análise exploratória, estatísticas e outliers de Lakers e Nuggets |
+| Projeto 2 | `/projeto-2` | Agrupamentos, comparação dos algoritmos e perfis das equipes |
+| Projeto 3 | `/projeto-3` | Seleção de variáveis por equipe e alvo |
+
+## 2. Objetivos do Projeto 1
 
 - Explorar a estrutura, os tipos e a qualidade dos dados.
 - Calcular medidas de tendência central, dispersão e assimetria.
@@ -32,7 +38,7 @@ Para avaliar apenas o Projeto 2, abra **http://127.0.0.1:5000/projeto-2** ou cli
 
 **Unidade de análise:** uma observação corresponde às estatísticas de uma equipe em um jogo.
 
-O conjunto original é preservado. A exploração descritiva mantém o recorte de Lakers e Nuggets; os agrupamentos permitem analisar esse recorte, todas as partidas ou os perfis médios de todas as equipes.
+O conjunto original é preservado. A exploração descritiva do Projeto 1 mantém o recorte de Lakers e Nuggets; os agrupamentos do Projeto 2 permitem analisar esse recorte, todas as partidas ou os perfis médios de todas as equipes; o Projeto 3 permite selecionar a equipe e a variável alvo.
 
 ### Variáveis analisadas
 
@@ -59,6 +65,8 @@ O processamento é realizado em `analytics.py` e inclui:
 Os valores atípicos não são removidos automaticamente, pois podem representar desempenhos esportivos legítimos.
 
 ## 4. Funcionalidades do dashboard
+
+Esta seção descreve as funcionalidades do **Projeto 1**. Os Projetos 2 e 3 têm seções próprias abaixo.
 
 ### 4.1. Visão geral e qualidade dos dados
 
@@ -120,6 +128,41 @@ A seção de síntese final compara Lakers e Nuggets nas sete variáveis analisa
 São apresentados indicadores de tendência central, dispersão, variabilidade relativa, assimetria e outliers, acompanhados de interpretações comparativas.
 
 As diferenças observadas são **descritivas** e não devem ser interpretadas automaticamente como estatisticamente significativas.
+
+## Projeto 2 — Agrupamentos e perfis
+
+A página `/projeto-2` é dedicada à avaliação dos agrupamentos. Ela apresenta perfis, gráficos, interpretações, comparação e fundamentos de K-Means, Hierarchical Clustering (Ward), DBSCAN, GMM e Spectral Clustering nas sete variáveis originais. Os escopos incluem partidas de Lakers e Nuggets, partidas de todas as equipes e perfis médios por equipe, sempre usando o mesmo CSV. Há seleção de K = 2, 3 e 4 (ou eps/min_samples no DBSCAN), silhueta e justificativa das configurações.
+
+Para avaliar apenas o Projeto 2, abra **http://127.0.0.1:5000/projeto-2** ou clique em **Projeto 2** no topo do sistema. A página reúne as três partes do enunciado e permite voltar ao Projeto 1 pelo mesmo menu.
+
+## Projeto 3 — seleção de variáveis
+
+A terceira entrega está integrada como página e módulo próprios, acessível em **/projeto-3** pelo menu superior. Ela preserva as páginas dos Projetos 1 e 2 e oferece seleção interativa de time e alvo (PTS, REB, AST, STL, BLK, PF ou FG3M).
+
+Para cada combinação, a página apresenta rankings individuais Top 3, Top 5 e Top 10 de Pearson, Spearman, teste de significância em regressão OLS múltipla, VIF, informação mútua, importância de Random Forest e LASSO, além do ranking híbrido. O usuário escolhe o método e a quantidade de posições; também escolhe quais métodos entram no híbrido. A tabela mostra o critério e os resultados, e os gráficos comparam posição individual, concordância no Top 5, todos os métodos e estabilidade temporal.
+
+Os diagnósticos incluem pares redundantes (correlação absoluta ≥ 0,90), VIF, baixa variabilidade, ausências, outliers de Tukey, assimetria, escalas originais e estabilidade indicativa do ranking de Pearson entre metades cronológicas. IDs, datas, nomes, resultados e acumulados de temporada não entram como candidatos. Quando PTS é o alvo, FGM, FG3M e FTM são removidas por identidade aritmética; quando REB é o alvo, OREB e DREB são removidas pela mesma razão. Estatísticas restantes são resultados finais do mesmo jogo: a análise é associativa e exploratória, e não comprova previsão pré-jogo. Ausências nos candidatos são imputadas pela mediana do time e contabilizadas; alvos ausentes são excluídos da amostra.
+
+### Módulos e endpoints
+
+- `feature_selection.py`: técnicas, critérios de ranking, diagnósticos e ressalvas; não depende do Flask.
+- `feature_selection_web.py`: blueprint e endpoints específicos do Projeto 3.
+- `templates/project_three.html`: interface, rankings, tabelas, gráficos e interpretação.
+- `app.py`: registra o blueprint mantendo as rotas existentes.
+
+| Método | Endpoint | Finalidade |
+|---|---|---|
+| GET | `/projeto-3` | Página de seleção de variáveis |
+| GET | `/api/feature-selection/options` | Times e alvos disponíveis |
+| GET | `/api/feature-selection?team=Denver%20Nuggets&target=PTS` | Rankings, critérios e diagnósticos |
+
+O endpoint de análise entrega `rankings` completos e `top` com as posições 3, 5 e 10 para cada método. O parâmetro opcional `hybrid_methods` recebe uma lista separada por vírgulas, por exemplo `pearson,lasso,random_forest`; sem ele, todos os sete métodos compõem o híbrido. O híbrido usa a média das posições (Borda), com peso igual para cada método selecionado; o VIF funciona como penalidade de redundância. Correlações e p-values são bivariados, enquanto o método Significância testa os coeficientes de uma regressão OLS múltipla. O p-value de 5% é exploratório e não tem correção por testes múltiplos. Random Forest usa importância por redução de impureza; LASSO usa atributos padronizados e validação cruzada para escolher alpha.
+
+A análise seleciona variáveis originais. PCA não é aplicada porque transforma essas variáveis em componentes e constitui redução de dimensionalidade, não seleção direta das variáveis.
+
+### Limitações da interpretação
+
+O CSV contém estatísticas pós-jogo e uma temporada parcial: cobre 21/10/2025 a 29/03/2026, com 2.238 registros de equipe-jogo; para 30 equipes e 82 jogos, seriam 2.460 registros. Correlações, informação mútua, importâncias e coeficientes não indicam causalidade nem desempenho fora da amostra. Outliers, assimetria e variáveis de baixa variabilidade são sinalizados, mas não removidos automaticamente. Uma avaliação de previsão exige atributos disponíveis antes do jogo, separação temporal entre treino e teste e nova validação.
 
 ## 5. Tecnologias utilizadas
 
@@ -204,24 +247,38 @@ Acesse **http://127.0.0.1:5000**.
 ## 7. Estrutura do projeto
 
 ```text
-proj_CD/
+projetoCD1/
 ├── app.py
 ├── analytics.py
+├── clustering.py
+├── data_quality.py
+├── feature_selection.py
+├── feature_selection_web.py
+├── outlier_interpretation.py
+├── statistical_synthesis.py
 ├── requirements.txt
 ├── README.md
 ├── data/
 │   └── stats_times_regular_final.csv
 ├── templates/
-│   └── index.html
+│   ├── index.html
+│   ├── clustering.html
+│   ├── navigation.html
+│   └── project_three.html
 └── tests/
-    └── arquivos de testes automatizados
+    └── testes automatizados dos projetos
 ```
 
 **Arquivos principais:**
 
-- `app.py`: inicialização do Flask, rotas e respostas JSON.
-- `analytics.py`: preparação dos dados, estatística descritiva e detecção de outliers.
-- `templates/index.html`: interface do dashboard e visualizações.
+- `app.py`: inicializa o Flask, carrega os dados e registra as rotas e blueprints.
+- `analytics.py`: preparação dos dados, estatística descritiva e detecção de outliers do Projeto 1.
+- `clustering.py`: preparação, execução e comparação dos algoritmos do Projeto 2.
+- `feature_selection.py`: métodos de seleção, rankings e diagnósticos do Projeto 3, sem dependência do Flask.
+- `feature_selection_web.py`: blueprint e endpoints específicos do Projeto 3.
+- `templates/index.html`: páginas dos Projetos 1 e 2.
+- `templates/project_three.html`: interface do Projeto 3.
+- `templates/navigation.html`: navegação compartilhada entre os três projetos.
 - `data/`: conjunto de dados original.
 - `tests/`: testes automatizados dos endpoints e funcionalidades estatísticas.
 
@@ -232,6 +289,8 @@ A aplicação disponibiliza os seguintes endpoints:
 | Método | Endpoint | Finalidade |
 |---|---|---|
 | GET | `/` | Página principal |
+| GET | `/projeto-2` | Página de agrupamentos |
+| GET | `/projeto-3` | Página de seleção de variáveis |
 | GET | `/api/overview` | Visão geral dos dados |
 | GET | `/api/data-quality` | Qualidade dos dados |
 | GET | `/api/analysis` | Análise por equipe e variável |
@@ -239,6 +298,11 @@ A aplicação disponibiliza os seguintes endpoints:
 | GET | `/api/outlier-comparison` | Concordância entre detectores |
 | GET | `/api/outlier-interpretation` | Interpretação crítica de outliers |
 | GET | `/api/statistical-synthesis` | Síntese estatística comparativa |
+| GET | `/api/clustering/options` | Opções de algoritmos, escopos e métricas |
+| GET | `/api/clustering` | Resultado de um agrupamento escolhido |
+| GET | `/api/clustering/comparison` | Comparação dos algoritmos e configurações |
+| GET | `/api/feature-selection/options` | Times, alvos e métodos disponíveis para o ranking híbrido |
+| GET | `/api/feature-selection` | Rankings individuais, híbrido e diagnósticos do Projeto 3 |
 
 ### Exemplos
 
@@ -266,9 +330,15 @@ Síntese estatística:
 http://127.0.0.1:5000/api/statistical-synthesis
 ```
 
+Seleção de variáveis dos Nuggets, com Pearson e LASSO no ranking híbrido:
+
+```text
+http://127.0.0.1:5000/api/feature-selection?team=Denver%20Nuggets&target=PTS&hybrid_methods=pearson,lasso
+```
+
 ## 9. Testes automatizados
 
-Os testes utilizam `unittest` e verificam funcionalidades da aplicação, incluindo endpoints de análise, filtros por equipe e variável, comparação de outliers, interpretação e síntese estatística.
+Os testes utilizam `unittest` e verificam funcionalidades da aplicação, incluindo endpoints de análise, filtros por equipe e variável, comparação de outliers, interpretação, síntese estatística e agrupamentos.
 
 Na pasta principal do projeto, execute:
 
@@ -316,40 +386,17 @@ A comparação entre Los Angeles Lakers e Denver Nuggets permite investigar padr
 
 A aplicação foi concebida como ferramenta acadêmica de análise e interpretação de dados, sem objetivo de previsão de resultados esportivos.
 
+O Projeto 2 amplia a exploração com agrupamentos de partidas e perfis médios das equipes. O Projeto 3 compara métodos de seleção de variáveis e apresenta alertas de qualidade, redundância e estabilidade. Ambos preservam os limites de interpretação descritos em suas respectivas seções.
+
 ---
 
-**Disciplina:** Laboratório de Ciência de Dados  
-**Projeto:** Projeto 1  
-**Grupo:** 1  
-**Equipes analisadas:** Los Angeles Lakers e Denver Nuggets  
-**Linguagem principal:** Python  
-**Interface:** Flask + Plotly
+### Identificação
 
-## Projeto 3 — seleção de variáveis
-
-A terceira entrega está integrada como página e módulo próprios, acessível em **/projeto-3** pelo menu superior. Ela preserva as páginas dos Projetos 1 e 2 e oferece seleção interativa de time e alvo (PTS, REB, AST, STL, BLK, PF ou FG3M).
-
-Para cada combinação, a página apresenta rankings individuais Top 3, Top 5 e Top 10 de Pearson, Spearman, teste de significância em regressão OLS múltipla, VIF, informação mútua, importância de Random Forest e LASSO, além do ranking híbrido. O usuário escolhe o método e a quantidade de posições; também escolhe quais métodos entram no híbrido. A tabela mostra o critério e os resultados, e os gráficos comparam posição individual, concordância no Top 5, todos os métodos e estabilidade temporal.
-
-Os diagnósticos incluem pares redundantes (correlação absoluta ≥ 0,90), VIF, baixa variabilidade, ausências, outliers de Tukey, assimetria, escalas originais e estabilidade indicativa do ranking de Pearson entre metades cronológicas. IDs, datas, nomes, resultados e acumulados de temporada não entram como candidatos. Quando PTS é o alvo, FGM, FG3M e FTM são removidas por identidade aritmética; quando REB é o alvo, OREB e DREB são removidas pela mesma razão. Estatísticas restantes são resultados finais do mesmo jogo: a análise é associativa e exploratória, e não comprova previsão pré-jogo. Ausências nos candidatos são imputadas pela mediana do time e contabilizadas; alvos ausentes são excluídos da amostra.
-
-### Módulos e endpoints
-
-- `feature_selection.py`: técnicas, critérios de ranking, diagnósticos e ressalvas; não depende do Flask.
-- `feature_selection_web.py`: blueprint e endpoints específicos do Projeto 3.
-- `templates/project_three.html`: interface, rankings, tabelas, gráfico e interpretação.
-- `app.py`: registra o blueprint mantendo as rotas existentes.
-
-| Método | Endpoint | Finalidade |
-|---|---|---|
-| GET | `/projeto-3` | Página de seleção de variáveis |
-| GET | `/api/feature-selection/options` | Times e alvos disponíveis |
-| GET | `/api/feature-selection?team=Denver%20Nuggets&target=PTS` | Rankings, critérios e diagnósticos |
-
-O endpoint de análise entrega `rankings` completos e `top` com as posições 3, 5 e 10 para cada método. O parâmetro opcional `hybrid_methods` recebe uma lista separada por vírgulas, por exemplo `pearson,lasso,random_forest`; sem ele, todos os sete métodos compõem o híbrido. O híbrido usa a média das posições (Borda), com peso igual para cada método selecionado; o VIF funciona como penalidade de redundância. Correlações e p-values são bivariados, enquanto o método Significância testa os coeficientes de uma regressão OLS múltipla. O p-value de 5% é exploratório e não tem correção por testes múltiplos. Random Forest usa importância por redução de impureza; LASSO usa atributos padronizados e validação cruzada para escolher alpha.
-
-A análise seleciona variáveis originais. PCA não é aplicada porque transforma essas variáveis em componentes e constitui redução de dimensionalidade, não seleção direta das variáveis.
-
-### Limitações da interpretação
-
-O CSV contém estatísticas pós-jogo e uma temporada parcial: cobre 21/10/2025 a 29/03/2026, com 2.238 registros de equipe-jogo; para 30 equipes e 82 jogos, seriam 2.460 registros. Correlações, informação mútua, importâncias e coeficientes não indicam causalidade nem desempenho fora da amostra. Outliers, assimetria e variáveis de baixa variabilidade são sinalizados, mas não removidos automaticamente. Uma avaliação de previsão exige atributos disponíveis antes do jogo, separação temporal entre treino e teste e nova validação.
+| Item | Informação |
+|---|---|
+| Disciplina | Laboratório de Ciência de Dados |
+| Projetos | Projetos 1, 2 e 3 |
+| Grupo | 1 |
+| Escopos de equipe | Lakers e Nuggets na análise descritiva; todas as equipes disponíveis nos Projetos 2 e 3 |
+| Linguagem principal | Python |
+| Interface | Flask + Plotly |
