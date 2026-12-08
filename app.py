@@ -8,10 +8,13 @@ from outlier_interpretation import interpret_outliers
 from statistical_synthesis import synthesize
 from analytics import TEAMS, METRICS, load_data, describe, quality, detectors, dictionary
 from clustering import ClusteringAnalysis, ALGORITHMS, SCOPES
+from feature_selection_web import feature_selection_bp, configure_feature_selection
 
 app=Flask(__name__)
 raw,df=load_data(Path(__file__).parent/'data/stats_times_regular_final.csv')
 clustering_analysis = ClusteringAnalysis(raw)
+configure_feature_selection(raw)
+app.register_blueprint(feature_selection_bp)
 
 def clean(obj):
     if isinstance(obj,dict):return {str(k):clean(v) for k,v in obj.items()}
