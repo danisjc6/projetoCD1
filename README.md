@@ -324,3 +324,32 @@ A aplicação foi concebida como ferramenta acadêmica de análise e interpreta�
 **Equipes analisadas:** Los Angeles Lakers e Denver Nuggets  
 **Linguagem principal:** Python  
 **Interface:** Flask + Plotly
+
+## Projeto 3 — seleção de variáveis
+
+A terceira entrega está integrada como página e módulo próprios, acessível em **/projeto-3** pelo menu superior. Ela preserva as páginas dos Projetos 1 e 2 e oferece seleção interativa de time e alvo (PTS, REB, AST, STL, BLK, PF ou FG3M).
+
+Para cada combinação, a página apresenta rankings individuais Top 3, Top 5 e Top 10 de Pearson, Spearman, teste de significância em regressão OLS múltipla, VIF, informação mútua, importância de Random Forest e LASSO, além do ranking híbrido. O usuário escolhe o método e a quantidade de posições; também escolhe quais métodos entram no híbrido. A tabela mostra o critério e os resultados, e os gráficos comparam posição individual, concordância no Top 5, todos os métodos e estabilidade temporal.
+
+Os diagnósticos incluem pares redundantes (correlação absoluta ≥ 0,90), VIF, baixa variabilidade, ausências, outliers de Tukey, assimetria, escalas originais e estabilidade indicativa do ranking de Pearson entre metades cronológicas. IDs, datas, nomes, resultados e acumulados de temporada não entram como candidatos. Quando PTS é o alvo, FGM, FG3M e FTM são removidas por identidade aritmética; quando REB é o alvo, OREB e DREB são removidas pela mesma razão. Estatísticas restantes são resultados finais do mesmo jogo: a análise é associativa e exploratória, e não comprova previsão pré-jogo. Ausências nos candidatos são imputadas pela mediana do time e contabilizadas; alvos ausentes são excluídos da amostra.
+
+### Módulos e endpoints
+
+- `feature_selection.py`: técnicas, critérios de ranking, diagnósticos e ressalvas; não depende do Flask.
+- `feature_selection_web.py`: blueprint e endpoints específicos do Projeto 3.
+- `templates/project_three.html`: interface, rankings, tabelas, gráfico e interpretação.
+- `app.py`: registra o blueprint mantendo as rotas existentes.
+
+| Método | Endpoint | Finalidade |
+|---|---|---|
+| GET | `/projeto-3` | Página de seleção de variáveis |
+| GET | `/api/feature-selection/options` | Times e alvos disponíveis |
+| GET | `/api/feature-selection?team=Denver%20Nuggets&target=PTS` | Rankings, critérios e diagnósticos |
+
+O endpoint de análise entrega `rankings` completos e `top` com as posições 3, 5 e 10 para cada método. O parâmetro opcional `hybrid_methods` recebe uma lista separada por vírgulas, por exemplo `pearson,lasso,random_forest`; sem ele, todos os sete métodos compõem o híbrido. O híbrido usa a média das posições (Borda), com peso igual para cada método selecionado; o VIF funciona como penalidade de redundância. Correlações e p-values são bivariados, enquanto o método Significância testa os coeficientes de uma regressão OLS múltipla. O p-value de 5% é exploratório e não tem correção por testes múltiplos. Random Forest usa importância por redução de impureza; LASSO usa atributos padronizados e validação cruzada para escolher alpha.
+
+A análise seleciona variáveis originais. PCA não é aplicada porque transforma essas variáveis em componentes e constitui redução de dimensionalidade, não seleção direta das variáveis.
+
+### Limitações da interpretação
+
+O CSV contém estatísticas pós-jogo e uma temporada parcial: cobre 21/10/2025 a 29/03/2026, com 2.238 registros de equipe-jogo; para 30 equipes e 82 jogos, seriam 2.460 registros. Correlações, informação mútua, importâncias e coeficientes não indicam causalidade nem desempenho fora da amostra. Outliers, assimetria e variáveis de baixa variabilidade são sinalizados, mas não removidos automaticamente. Uma avaliação de previsão exige atributos disponíveis antes do jogo, separação temporal entre treino e teste e nova validação.
