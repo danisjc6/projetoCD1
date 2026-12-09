@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Projeto 3 | Seleção de variáveis — NBA</title>
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+  <style>
+    :root{font-family:Inter,"Segoe UI",Arial,sans-serif;color:#172b42;background:#f4f6f8;font-synthesis:none;--navy:#112b45;--blue:#24628a;--blue-soft:#e9f2f7;--orange:#f0a23a;--ink:#172b42;--muted:#65778a;--line:#dce4e9;--paper:#fff;--canvas:#f4f6f8;--green:#26765d;--red:#9a4b34}
+    *{box-sizing:border-box}body{margin:0;line-height:1.55;background:var(--canvas)}a{color:var(--blue)}
+    header{background:linear-gradient(118deg,#102941 0%,#173d5b 58%,#215879 100%);color:#fff;padding:24px max(20px,calc((100% - 1180px)/2)) 20px;position:relative;overflow:hidden}
+    header:after{content:"";position:absolute;width:360px;height:360px;border:1px solid #ffffff12;border-radius:50%;right:-110px;top:-210px;box-shadow:0 0 0 38px #ffffff08,0 0 0 78px #ffffff05;pointer-events:none}
+    .header-wrap{position:relative;z-index:1}.brandline{display:flex;align-items:center;gap:10px;color:#d3e1eb;font-size:13px;letter-spacing:.04em}.brandmark{display:inline-grid;place-items:center;width:42px;height:32px;border-radius:7px;background:var(--orange);color:#18344b;font-weight:900;letter-spacing:.08em}
+    .hero-grid{display:grid;grid-template-columns:minmax(0,1fr) 155px;align-items:center;gap:24px;padding:25px 0 16px}.eyebrow,.section-kicker{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#b5ccdc}.hero-grid h1{font-size:clamp(29px,4.3vw,43px);letter-spacing:-.035em;line-height:1.08;margin:9px 0 12px;max-width:760px}.hero-grid p{max-width:760px;color:#d4e2ec;margin:0;font-size:16px}.hero-index{border-left:1px solid #ffffff35;padding:8px 0 8px 20px;display:grid;gap:1px}.hero-index span{font-size:12px;color:#c0d1de}.hero-index strong{font-size:46px;line-height:1.15;color:#ffc16c}.hero-index .hero-index-label{max-width:110px;line-height:1.25}
+    main{max-width:1180px;margin:0 auto;padding:24px 20px 70px}.panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:25px;margin:18px 0;box-shadow:0 5px 18px #17355208}.setup-panel{margin-top:0}.section-heading{display:flex;align-items:flex-start;gap:14px;margin-bottom:18px}.step-number{display:grid;place-items:center;flex:0 0 36px;height:36px;border-radius:11px;background:var(--blue-soft);color:var(--blue);font-size:13px;font-weight:850}.section-heading h2{font-size:21px;line-height:1.25;margin:1px 0 4px;letter-spacing:-.015em}.section-heading p{margin:0;color:var(--muted);font-size:14px}.setup-layout{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:24px;align-items:end}.filters{display:grid;grid-template-columns:repeat(2,minmax(190px,1fr));gap:14px}.filters label,.result-toolbar label{display:grid;gap:7px;font-size:13px;font-weight:750;color:#344b61}.filters select,.result-toolbar select{width:100%;min-height:48px;padding:10px 38px 10px 13px;border:1px solid #bdcbd5;border-radius:8px;background:#fff;color:var(--ink);font:inherit;font-size:15px;transition:border .15s,box-shadow .15s}.filters select:focus,.result-toolbar select:focus{border-color:#4584a7;box-shadow:0 0 0 3px #4584a71c;outline:0}.selection-help{font-size:12px;color:var(--muted);margin:9px 0 0}.flow-guide{border-left:1px solid var(--line);padding-left:21px;display:grid;gap:11px}.flow-item{display:grid;grid-template-columns:25px 1fr;gap:9px;align-items:start}.flow-item b{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#edf3f6;color:var(--blue);font-size:11px}.flow-item span{font-size:12px;color:var(--muted);line-height:1.4}.flow-item strong{display:block;color:#29445c;font-size:12px;margin-bottom:2px}
+    #status{display:flex;align-items:center;gap:8px;min-height:24px;margin:14px 0 0;color:#557086;font-size:13px}#status:before{content:"";width:8px;height:8px;border-radius:50%;background:#8da5b5}#status.error{color:var(--red)}#status.error:before{background:var(--red)}
+    .coverage-alert{display:grid;grid-template-columns:34px 1fr;gap:12px;padding:14px 16px;margin-top:18px;background:#fff7e9;border:1px solid #f1d5a8;border-radius:10px;color:#725020;font-size:13px}.coverage-icon{display:grid;place-items:center;width:30px;height:30px;border-radius:8px;background:#f7e4bd;color:#8c5a0e;font-weight:900}.coverage-alert strong{display:block;color:#634310;margin-bottom:2px}.coverage-alert p{margin:0}
+    #result[hidden]{display:none}.result-toolbar{display:grid;grid-template-columns:minmax(220px,1fr) minmax(220px,1fr) auto;gap:13px;align-items:end;padding:15px;background:#f5f8fa;border:1px solid #e3eaee;border-radius:11px;margin:14px 0 18px}.result-toolbar .toolbar-hint{font-size:11px;color:var(--muted);margin:0;max-width:190px}.summary-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin:15px 0}.summary-card{padding:15px 16px;border:1px solid var(--line);border-radius:10px;background:linear-gradient(145deg,#fff,#f8fafb)}.summary-card span{display:block;color:var(--muted);font-size:11px;font-weight:750;letter-spacing:.05em;text-transform:uppercase}.summary-card strong{display:block;font-size:25px;line-height:1.25;margin-top:5px;color:#1b4260;font-variant-numeric:tabular-nums}.summary-card small{font-size:11px;color:var(--muted)}
+    .ranking-intro{display:flex;justify-content:space-between;align-items:flex-start;gap:20px}.ranking-intro h2{font-size:22px;letter-spacing:-.02em;margin:0 0 5px}.ranking-intro p{margin:0;color:var(--muted);font-size:13px}.top-badge{flex:none;padding:6px 10px;border-radius:99px;background:#fff0d8;color:#8a5514;font-size:12px;font-weight:800}.criterion-box{padding:12px 14px;border-left:3px solid #6a9bb5;background:#f4f8fa;color:#40596d;font-size:13px;border-radius:0 8px 8px 0;margin:14px 0 5px}.criterion-box strong{color:#264963}.chart-card{border:1px solid #e5ebef;border-radius:11px;background:#fff;margin:12px 0 17px;padding:8px 8px 0}#ranking-chart{height:340px}.table-wrap{overflow:auto;border:1px solid #e0e7ec;border-radius:9px}table{border-collapse:collapse;width:100%;font-size:13px}caption{text-align:left;padding:12px 14px;color:#29445c;font-size:13px;font-weight:750}th,td{padding:10px 12px;text-align:left;border-bottom:1px solid #e9eef1;vertical-align:top}th{background:#f2f6f8;color:#38536a;white-space:nowrap;font-size:11px;text-transform:uppercase;letter-spacing:.04em}tbody tr:nth-child(even){background:#fafcfd}tbody tr:last-child td{border-bottom:0}tbody tr:hover{background:#f1f7fa}.rank-cell{color:var(--blue);font-weight:850;font-variant-numeric:tabular-nums}
+    .charts-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:15px 0}.chart-panel{border:1px solid #e1e8ec;border-radius:11px;background:#fff;padding:15px 12px 5px;min-width:0}.chart-panel h3{font-size:14px;color:#294a64;margin:0 0 3px}.chart-panel>p{font-size:12px;color:var(--muted);margin:0 0 5px}.comparison-chart{height:390px}.stability-chart{height:310px;margin:5px 0}
+    .method-details,.diagnostic-details,.methodology-details{border:1px solid var(--line);border-radius:10px;background:#fff;margin:14px 0;overflow:hidden}.method-details summary,.diagnostic-details summary,.methodology-details summary{cursor:pointer;padding:14px 16px;color:#2e4e67;font-size:13px;font-weight:750;list-style:none;display:flex;justify-content:space-between;align-items:center}.method-details summary::-webkit-details-marker,.diagnostic-details summary::-webkit-details-marker,.methodology-details summary::-webkit-details-marker{display:none}.method-details summary:after,.diagnostic-details summary:after,.methodology-details summary:after{content:"+";font-size:18px;color:var(--blue);font-weight:500}.method-details[open] summary:after,.diagnostic-details[open] summary:after,.methodology-details[open] summary:after{content:"−"}.method-details[open] summary,.diagnostic-details[open] summary,.methodology-details[open] summary{border-bottom:1px solid var(--line);background:#f8fafb}.method-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:14px}.method-card{padding:13px 14px;border:1px solid #e4eaee;border-radius:9px;background:#fbfcfd}.method-card strong{display:block;margin-bottom:4px;color:#2a4c66;font-size:13px}.method-card span{display:block;color:#627589;font-size:12px;line-height:1.5}
+    .diagnostics-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.diagnostic-card{padding:17px;border:1px solid #e1e8ec;border-radius:11px;background:#fff;min-width:0}.diagnostic-card h3{display:flex;align-items:center;gap:8px;margin:0 0 5px;color:#294a64;font-size:15px}.diagnostic-card>p{font-size:12px;color:var(--muted);margin:0 0 12px}.diag-icon{display:grid;place-items:center;width:25px;height:25px;border-radius:7px;background:#edf4f7;color:#3b718f;font-size:12px;font-weight:850}.diagnostic-card .table-wrap{max-height:300px;overflow:auto}.diagnostic-card .table-wrap table{min-width:410px}.diagnostic-card .table-wrap th{position:sticky;top:0;z-index:1}.diagnostic-card .table-wrap td{font-variant-numeric:tabular-nums}.diag-note{padding:10px 12px;background:#f5f8fa;border-radius:8px;color:#5b6e7f;font-size:12px}.diagnostic-card details{margin-top:12px}.diagnostic-card details summary{font-size:12px;color:#45627a;cursor:pointer}.problem-copy{font-size:12px;color:#53697c;line-height:1.55}.problem-copy p{margin:10px 0}.problem-copy strong{color:#314c63}.limits-list{margin:10px 0;padding-left:20px;color:#5a6f82;font-size:12px}.limits-list li{margin:7px 0}.methodology-list{padding:14px 17px}.methodology-list p{font-size:12px;color:#5a6f82;margin:8px 0}.methodology-list strong{color:#314c63}.muted{color:var(--muted);font-size:13px}.error{color:var(--red)}.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:#fff;padding:10px;z-index:5}
+    @media(max-width:850px){.setup-layout{grid-template-columns:1fr}.flow-guide{border-left:0;border-top:1px solid var(--line);padding:15px 0 0;grid-template-columns:repeat(3,1fr)}.flow-item{grid-template-columns:25px 1fr}.result-toolbar{grid-template-columns:1fr 1fr}.toolbar-hint{grid-column:1/-1;max-width:none!important}.hero-index{display:none}.hero-grid{grid-template-columns:1fr}.diagnostics-grid{grid-template-columns:1fr}}
+    @media(max-width:700px){.charts-grid{grid-template-columns:1fr}.comparison-chart{height:360px}}
+    @media(max-width:600px){header{padding:18px 16px 16px}.hero-grid{padding:20px 0 13px}.hero-grid h1{font-size:31px}.hero-grid p{font-size:14px}.brandline{font-size:11px}main{padding:15px 11px 48px}.panel{padding:17px 14px;margin:12px 0;border-radius:12px}.section-heading h2{font-size:19px}.filters,.result-toolbar{grid-template-columns:1fr}.flow-guide{grid-template-columns:1fr;gap:8px}.summary-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.summary-card{padding:12px}.summary-card strong{font-size:22px}.ranking-intro{display:block}.top-badge{display:inline-block;margin-top:10px}.chart-card{padding:0}#ranking-chart{height:310px}.method-grid{grid-template-columns:1fr}.diagnostic-card{padding:14px}.coverage-alert{padding:12px}.site-nav .nav-items{gap:2px}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+    .hybrid-picker{border:1px solid #dce7ed;border-radius:10px;padding:12px 14px;margin:-5px 0 17px;background:#fff}.hybrid-picker legend{padding:0 5px;color:#294a64;font-size:12px;font-weight:800}.hybrid-picker>p{margin:0 0 10px;color:var(--muted);font-size:11px}.hybrid-options{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}.hybrid-option{display:flex;align-items:center;gap:7px;padding:8px 9px;border:1px solid #e4eaee;border-radius:7px;color:#425a6e;font-size:11px;font-weight:650;cursor:pointer}.hybrid-option:has(input:checked){background:#edf5f8;border-color:#b8d0dc;color:#245571}.hybrid-option input{accent-color:#24628a;margin:0}
+    @media(max-width:850px){.hybrid-options{grid-template-columns:repeat(3,minmax(0,1fr))}}
+    @media(max-width:600px){.hybrid-options{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  </style>
+</head>
+<body>
+<a class="skip" href="#conteudo">Ir para o conteúdo</a>
+<header><div class="header-wrap">
+  <div class="brandline"><span class="brandmark">NBA</span><span>UFAPE · Laboratório de Ciência de Dados · 2026.2</span></div>
+  <div class="hero-grid"><div><div class="eyebrow">Entrega 03 · Exploração orientada por dados</div>
+    <h1>Quais estatísticas ajudam a entender o desempenho?</h1>
+    <p>Escolha uma equipe e um alvo. Compare métodos diferentes, veja como cada um ordena as variáveis e confira os alertas antes de tirar conclusões.</p>
+  </div><div class="hero-index" aria-hidden="true"><span>PROJETO</span><strong>03</strong><span class="hero-index-label">Seleção de variáveis</span></div></div>
+  {% include 'navigation.html' %}
+</div></header>
+<main id="conteudo">
+  <section class="panel setup-panel" aria-labelledby="config-title">
+    <div class="section-heading"><span class="step-number">01</span><div><h2 id="config-title">Defina a pergunta</h2><p>Os resultados acompanham a equipe e o alvo selecionados.</p></div></div>
+    <div class="setup-layout"><div><div class="filters">
+      <label for="team">Equipe<select id="team">{% for team in teams %}<option value="{{ team }}">{{ team }}</option>{% endfor %}</select></label>
+      <label for="target">O que você quer entender?<select id="target">{% for target in targets %}<option value="{{ target }}">{{ target_labels[target] }} ({{ target }})</option>{% endfor %}</select></label>
+    </div><p class="selection-help">Exemplo: selecione “Pontos (PTS)” para comparar quais outras estatísticas mais se associam à pontuação.</p>
+    <p id="status" role="status" aria-live="polite">Preparando análise…</p></div>
+    <aside class="flow-guide" aria-label="Como explorar os resultados">
+      <div class="flow-item"><b>1</b><span><strong>Escolha</strong>Equipe e estatística alvo.</span></div>
+      <div class="flow-item"><b>2</b><span><strong>Compare</strong>Ordene pelo método e Top desejados.</span></div>
+      <div class="flow-item"><b>3</b><span><strong>Interprete</strong>Leia critérios e alertas junto ao ranking.</span></div>
+    </aside></div>
+    <div class="coverage-alert"><span class="coverage-icon" aria-hidden="true">!</span><p><strong>Leia os resultados considerando a cobertura da base</strong>O CSV vai até 29/03/2026 e contém de 74 a 76 jogos por equipe, enquanto a temporada teve 82. Além disso, as estatísticas são do fim do próprio jogo: os rankings descrevem associações e não comprovam previsão pré-jogo.</p></div>
+  </section>
+
+  <section id="result" hidden aria-live="polite">
+    <section class="panel" aria-labelledby="result-heading">
+      <div class="section-heading"><span class="step-number">02</span><div><h2 id="result-heading">Resultados da seleção</h2><p id="result-subtitle">Resumo do recorte escolhido</p></div></div>
+      <div class="summary-grid" aria-label="Resumo da análise">
+        <article class="summary-card"><span>Jogos válidos</span><strong id="summary-observations">—</strong><small>para equipe e alvo</small></article>
+        <article class="summary-card"><span>Jogos na base</span><strong id="summary-team-games">—</strong><small>para esta equipe</small></article>
+        <article class="summary-card"><span>Variáveis candidatas</span><strong id="summary-candidates">—</strong><small>após os filtros metodológicos</small></article>
+        <article class="summary-card"><span>Rankings disponíveis</span><strong id="summary-methods">—</strong><small>inclui o híbrido</small></article>
+      </div>
+      <p id="coverage-note" class="muted"></p>
+    </section>
+
+    <section class="panel" aria-labelledby="ranking-heading">
+      <div class="section-heading"><span class="step-number">03</span><div><h2 id="ranking-heading">Compare as variáveis</h2><p>Escolha uma forma de ordenar as candidatas e a quantidade que deseja ver.</p></div></div>
+      <div class="result-toolbar">
+        <label for="method">Como ordenar?<select id="method"></select></label>
+        <label for="topn">Quantas posições mostrar?<select id="topn"><option value="3">Top 3</option><option value="5">Top 5</option><option value="10" selected>Top 10</option></select></label>
+        <p class="toolbar-hint">Uma posição menor indica uma colocação mais alta no método escolhido.</p>
+      </div>
+      <fieldset class="hybrid-picker"><legend>Escolha os métodos que formam o ranking híbrido</legend><p>Marque um ou mais métodos. A média das posições será recalculada com a sua seleção; isso não altera os rankings individuais.</p><div id="hybrid-method-options" class="hybrid-options"></div></fieldset>
+      <div class="ranking-intro"><div><h3>Posição das variáveis</h3><p id="sample-note"></p></div><span class="top-badge" id="ranking-badge">TOP 10</span></div>
+      <div id="criterion" class="criterion-box"></div>
+      <div class="chart-card"><div id="ranking-chart" role="img" aria-label="Gráfico do ranking do método selecionado"></div></div>
+      <div class="table-wrap"><table><caption id="ranking-caption"></caption><thead id="ranking-head"></thead><tbody id="ranking-body"></tbody></table></div>
+      <div class="charts-grid" aria-label="Comparações visuais entre métodos">
+        <article class="chart-panel"><h3>Em quais variáveis os métodos concordam?</h3><p>Quantidade de métodos que colocam cada variável entre as cinco primeiras.</p><div id="top5-chart" class="comparison-chart" role="img" aria-label="Frequência das variáveis no Top 5 dos métodos"></div></article>
+        <article class="chart-panel"><h3>Como os métodos ordenam todas as variáveis?</h3><p>O mapa mostra a posição de cada variável em cada método. Números menores (mais perto de 1) indicam melhor colocação.</p><div id="method-heatmap" class="comparison-chart" role="img" aria-label="Mapa de calor das posições por método"></div></article>
+      </div>
+      <details class="method-details"><summary>Como cada método define sua posição?</summary><div class="method-grid" id="method-criteria"></div></details>
+    </section>
+
+    <section class="panel" aria-labelledby="diagnostics-heading">
+      <div class="section-heading"><span class="step-number">04</span><div><h2 id="diagnostics-heading">Confira os alertas dos dados</h2><p>Os alertas ajudam a entender redundância, qualidade e estabilidade antes de interpretar a lista.</p></div></div>
+      <div class="diagnostics-grid">
+        <article class="diagnostic-card"><h3><span class="diag-icon">↔</span>Variáveis parecidas</h3><p>Pares com correlação absoluta de pelo menos 0,90 e fator VIF. VIF ≥ 5 é alerta; VIF ≥ 10 indica colinearidade alta.</p><div id="redundancy"></div><details class="diagnostic-details"><summary>Ver tabela completa de VIF</summary><div id="vif-note"></div></details></article>
+        <article class="diagnostic-card"><h3><span class="diag-icon">◌</span>Variação e escalas</h3><p>Variáveis com pouca variação podem contribuir pouco; escalas distintas afetam alguns métodos.</p><div id="low-variance"></div><p id="scale-note" class="diag-note"></p><details class="diagnostic-details"><summary>Ver limites e unidades originais</summary><div id="scales"></div></details></article>
+        <article class="diagnostic-card"><h3><span class="diag-icon">✓</span>Dados ausentes</h3><p id="missing-note"></p><div id="missing-detail"></div></article>
+        <article class="diagnostic-card"><h3><span class="diag-icon">!</span>Extremos e assimetria</h3><p>Outliers não são apagados: no esporte, valores extremos também podem ser desempenhos legítimos.</p><div id="distribution"></div></article>
+        <article class="diagnostic-card"><h3><span class="diag-icon">↗</span>Estabilidade no tempo</h3><p>Compara a ordem das associações de Pearson entre as duas metades cronológicas.</p><p id="stability-note" class="diag-note"></p><div id="stability-chart" class="stability-chart" role="img" aria-label="Comparação dos ranks de Pearson entre períodos"></div><details class="diagnostic-details"><summary>Ver tabela de estabilidade</summary><div id="stability-table"></div></details></article>
+        <article class="diagnostic-card"><h3><span class="diag-icon">i</span>O que foi excluído?</h3><p>Identificadores e variáveis com risco de vazamento não entram como candidatas.</p><details class="diagnostic-details"><summary>Ver decisões e ressalvas</summary><div id="leakage" class="problem-copy"></div></details><details class="diagnostic-details"><summary>Ver limitações da análise</summary><ul id="limitations" class="limits-list"></ul></details></article>
+      </div>
+      <details class="methodology-details"><summary>Metodologia e decisões matemáticas</summary><div id="methodology" class="methodology-list"></div></details>
+    </section>
+  </section>
+</main>
+<script>
+(() => {
+  const byId = id => document.getElementById(id);
+  const esc = value => String(value ?? '—').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const fmt = (v, digits=3) => v == null || !Number.isFinite(Number(v)) ? '—' : Number(v).toFixed(digits);
+  const labels = {MIN:'Minutos jogados',FGM:'Arremessos de quadra convertidos',FGA:'Arremessos de quadra tentados',FG_PCT:'Aproveitamento de quadra',FG3M:'Cestas de três convertidas',FG3A:'Arremessos de três tentados',FG3_PCT:'Aproveitamento de três pontos',FTM:'Lances livres convertidos',FTA:'Lances livres tentados',FT_PCT:'Aproveitamento de lances livres',OREB:'Rebotes ofensivos',DREB:'Rebotes defensivos',REB:'Rebotes totais',AST:'Assistências',STL:'Roubos de bola',BLK:'Bloqueios',TOV:'Perdas de bola',PF:'Faltas pessoais',PTS:'Pontos'};
+  const labelOf = code => `${labels[code] || code} (${code})`;
+  const targetLabel = () => byId('target').selectedOptions[0]?.textContent || byId('target').value;
+  let report = null;
+  function table(headers, rows) {
+    if (!rows.length) return '<p class="muted">Nenhuma ocorrência neste diagnóstico.</p>';
+    return `<div class="table-wrap"><table><thead><tr>${headers.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(row=>`<tr>${row.map(v=>`<td>${esc(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  }
+  function selectedRanking() {
+    const method = byId('method').value, n = byId('topn').value;
+    const rows = report.top[method][n];
+    const criteria = report.methods.find(item=>item.id===method);
+    byId('criterion').textContent = criteria.criterio;
+    byId('ranking-badge').textContent = `TOP ${n}`;
+    byId('ranking-caption').textContent = `${criteria.nome} · Top ${n} · ${byId('team').value} · alvo ${targetLabel()}`;
+    byId('ranking-head').innerHTML = '<tr><th>Posição</th><th>Variável</th><th>Pontuação do método</th><th>Leitura complementar</th></tr>';
+    byId('ranking-body').innerHTML = rows.map(row=>{
+      const details = Object.entries(row).filter(([k])=>!['variavel','ranking','score','rankings_metodos'].includes(k))
+        .map(([k,v])=>`${k}: ${typeof v==='number'?(k.toLowerCase().includes('p_value')&&v<.001?'< 0,001':fmt(v)):typeof v==='boolean'?(v?'sim':'não'):v}`).join(' · ') || '—';
+      return `<tr><td class="rank-cell">${row.ranking}</td><td><strong>${esc(labelOf(row.variavel))}</strong></td><td>${fmt(row.score)}</td><td>${esc(details)}</td></tr>`;
+    }).join('');
+    if (window.Plotly) Plotly.react('ranking-chart',[{type:'scatter',mode:'markers+text',y:rows.map(r=>r.variavel),x:rows.map(r=>r.ranking),customdata:rows.map(r=>labelOf(r.variavel)),text:rows.map(r=>String(r.ranking)),textposition:'middle right',name:criteria.nome,marker:{color:'#3475a8',size:12},hovertemplate:'%{customdata}<br>Posição: %{x}<extra>'+esc(criteria.nome)+'</extra>'}],{
+      title:{text:`${criteria.nome} — ${byId('team').value}, alvo ${targetLabel()}`},xaxis:{title:'Posição no ranking (1 = melhor)',range:[0.5,Number(byId('topn').value)+0.7],dtick:1},yaxis:{title:'Variável independente',autorange:'reversed'},showlegend:true,legend:{title:{text:'Método'}},margin:{l:95,r:25,t:60,b:60},font:{family:'Arial,sans-serif',color:'#18314b'}},{responsive:true,displaylogo:false});
+  }
+  function renderComparisonCharts() {
+    if (!window.Plotly) return;
+    const methods=report.methods, variables=report.rankings.hybrid.map(row=>row.variavel);
+    const shortNames={pearson:'Pearson',spearman:'Spearman',significance:'OLS p',vif:'VIF',mutual_information:'MI',random_forest:'Random Forest',lasso:'LASSO',hybrid:'Híbrido'};
+    const methodRanks=methods.map(method=>report.rankings[method.id]);
+    const rankMaps=methodRanks.map(rows=>Object.fromEntries(rows.map(row=>[row.variavel,row.ranking])));
+    Plotly.react('method-heatmap',[{
+      type:'heatmap',x:methods.map(method=>shortNames[method.id]),y:variables,
+      z:variables.map(variable=>rankMaps.map(ranks=>ranks[variable])),
+      zmin:1,zmax:variables.length,colorscale:[[0,'#21846e'],[0.5,'#f2d37c'],[1,'#c86652']],
+      colorbar:{title:{text:'Posição<br>1 = melhor'},thickness:14},
+      customdata:variables.map(variable=>methods.map(method=>[labelOf(variable),method.nome])),
+      hovertemplate:'%{customdata[0]}<br>Método: %{customdata[1]}<br>Posição: %{z}<extra></extra>'
+    }],{
+      title:{text:`Posição de cada variável por método · ${byId('team').value} · ${targetLabel()}`},
+      xaxis:{title:'Método de seleção',tickangle:-35},yaxis:{title:'Variável independente',autorange:'reversed'},
+      margin:{l:95,r:65,t:75,b:125},font:{family:'Arial,sans-serif',color:'#18314b'}
+    },{responsive:true,displaylogo:false});
+
+    const individual=methods.filter(method=>method.id!=='hybrid');
+    const appearances=Object.fromEntries(variables.map(variable=>[variable,0]));
+    individual.forEach(method=>report.rankings[method.id].slice(0,5).forEach(row=>appearances[row.variavel]++));
+    const ordered=[...variables].sort((a,b)=>appearances[b]-appearances[a]||a.localeCompare(b));
+    Plotly.react('top5-chart',[{
+      type:'bar',orientation:'h',y:ordered,x:ordered.map(variable=>appearances[variable]),
+      customdata:ordered.map(labelOf),name:'Métodos entre os Top 5',marker:{color:'#347b9e'},
+      hovertemplate:'%{customdata}<br>Métodos no Top 5: %{x} de 7<extra></extra>'
+    }],{
+      title:{text:'Frequência das variáveis no Top 5'},
+      xaxis:{title:'Número de métodos (de 7)',range:[0,7],dtick:1},
+      yaxis:{title:'Variável independente',autorange:'reversed'},
+      showlegend:true,legend:{title:{text:'Concordância'}},margin:{l:95,r:20,t:60,b:65},
+      font:{family:'Arial,sans-serif',color:'#18314b'}
+    },{responsive:true,displaylogo:false});
+
+    const stability=report.diagnostics.estabilidade_temporal;
+    if (!stability.available) {
+      Plotly.purge('stability-chart');
+      byId('stability-chart').textContent=stability.reason;
+      return;
+    }
+    const maxRank=stability.by_feature.length;
+    Plotly.react('stability-chart',[{
+      type:'scatter',mode:'markers+text',x:stability.by_feature.map(row=>row.rank_first),
+      y:stability.by_feature.map(row=>row.rank_second),
+      text:stability.by_feature.map(row=>row.variavel),
+      customdata:stability.by_feature.map(row=>labelOf(row.variavel)),
+      textposition:'top center',name:'Variáveis',marker:{color:'#d28a35',size:10},
+      hovertemplate:'%{customdata}<br>1ª metade: %{x}<br>2ª metade: %{y}<extra></extra>'
+    }],{
+      title:{text:'Estabilidade dos ranks entre as metades da temporada'},
+      xaxis:{title:'Posição na 1ª metade (1 = melhor)',range:[maxRank+.5,.5],dtick:1},
+      yaxis:{title:'Posição na 2ª metade (1 = melhor)',range:[maxRank+.5,.5],dtick:1},
+      showlegend:true,legend:{title:{text:'Pontos'}},
+      shapes:[{type:'line',x0:.5,y0:.5,x1:maxRank+.5,y1:maxRank+.5,line:{color:'#8093a2',dash:'dot',width:1}}],
+      margin:{l:75,r:18,t:60,b:70},font:{family:'Arial,sans-serif',color:'#18314b'}
+    },{responsive:true,displaylogo:false});
+  }
+  function render() {
+    const methods = report.methods;
+    const currentMethod=byId('method').value;
+    byId('method').innerHTML = methods.map(m=>`<option value="${esc(m.id)}">${esc(m.nome)}</option>`).join('');
+    byId('method').value=methods.some(m=>m.id===currentMethod)?currentMethod:'hybrid';
+    byId('hybrid-method-options').innerHTML=methods.filter(m=>m.id!=='hybrid').map(m=>
+      `<label class="hybrid-option"><input type="checkbox" value="${esc(m.id)}" ${report.hybrid_methods.includes(m.id)?'checked':''}><span>${esc(m.nome)}</span></label>`
+    ).join('');
+    byId('result-heading').textContent=`O que acompanha ${targetLabel()} para ${byId('team').value}?`;
+    byId('result-subtitle').textContent='Rankings exploratórios das estatísticas finais registradas para esta equipe.';
+    byId('summary-observations').textContent=report.n.toLocaleString('pt-BR');
+    byId('summary-team-games').textContent=report.coverage.games_for_selected_team.toLocaleString('pt-BR');
+    byId('summary-candidates').textContent=report.candidatas.length;
+    byId('summary-methods').textContent=report.methods.length;
+    byId('sample-note').textContent = `${report.n} observações válidas · ${report.candidatas.length} variáveis candidatas. Cada método disponibiliza Top 3, Top 5 e Top 10 (limitado ao número de candidatas).`;
+    const coverage=report.coverage;
+    byId('coverage-note').textContent = `Cobertura do CSV: ${coverage.team_game_rows.toLocaleString('pt-BR')} registros de equipe-jogo, de ${coverage.expected_team_game_rows.toLocaleString('pt-BR')} esperados (${coverage.missing_team_game_rows.toLocaleString('pt-BR')} não presentes no arquivo); período ${coverage.start} a ${coverage.end}. ${byId('team').value}: ${coverage.games_for_selected_team} jogos.`;
+    byId('method-criteria').innerHTML = methods.map(m=>`<article class="method-card"><strong>${esc(m.nome)}</strong><span>${esc(m.criterio)}</span></article>`).join('');
+    const d=report.diagnostics;
+    byId('redundancy').innerHTML=table(['Variável A','Variável B','|r|'],d.multicolinearidade.map(x=>[labelOf(x.variavel_a),labelOf(x.variavel_b),fmt(x.correlacao_absoluta)]));
+    const vif=report.rankings.vif.map(x=>[labelOf(x.variavel),fmt(x.vif),x.alerta]);
+    byId('vif-note').innerHTML=table(['Variável','VIF','Alerta'],vif);
+    byId('low-variance').innerHTML=table(['Baixa variabilidade','CV (%)','Valores distintos'],d.baixa_variabilidade.map(x=>[labelOf(x.variavel),x.cv==null?'—':fmt(100*x.cv,1),x.valores_distintos]));
+    byId('scale-note').textContent=d.escala_metodos;
+    byId('scales').innerHTML=table(['Variável','Mínimo','Máximo','Média','Desvio padrão'],Object.entries(d.escalas_originais).map(([name,x])=>[labelOf(name),fmt(x.min,2),fmt(x.max,2),fmt(x.media,2),fmt(x.desvio,2)]));
+    const missingEntries=Object.entries(d.ausentes_imputados_por_variavel);
+    byId('missing-note').innerHTML=`<p>Valores do alvo ausentes excluídos: <strong>${d.ausentes_no_alvo_excluidos}</strong>. Ausências imputadas por mediana: <strong>${missingEntries.reduce((a,[,b])=>a+b,0)}</strong>.</p>`;
+    byId('missing-detail').innerHTML=table(['Variável','Valores imputados'],missingEntries.map(([name,count])=>[labelOf(name),count]));
+    byId('distribution').innerHTML=table(['Variável','Outliers Tukey','Assimetria'],Object.keys(d.outliers_tukey_por_variavel).map(name=>[labelOf(name),d.outliers_tukey_por_variavel[name],fmt(d.assimetria_por_variavel[name])]));
+    const stability=d.estabilidade_temporal;
+    byId('stability-note').textContent=stability.available
+      ? `${stability.method}: ${stability.periods[0].start}–${stability.periods[0].end} (n=${stability.periods[0].n}) versus ${stability.periods[1].start}–${stability.periods[1].end} (n=${stability.periods[1].n}). Correlação entre ranks: ${fmt(stability.spearman_between_ranks)}; variáveis em comum no Top 5: ${stability.top5_overlap}. ${stability.caution}`
+      : stability.reason;
+    byId('stability-table').innerHTML=stability.available
+      ? table(['Variável','|r| 1ª metade','|r| 2ª metade','Rank 1ª','Rank 2ª','Variação'],stability.by_feature.map(x=>[labelOf(x.variavel),fmt(x.pearson_abs_first),fmt(x.pearson_abs_second),x.rank_first,x.rank_second,x.rank_change]))
+      : '';
+    const v=d.variaveis_restritas;
+    byId('leakage').innerHTML=`<p>${esc(v.motivo)}</p><p>${esc(v.alvo_pts)}</p><p>${esc(v.alvo_reb)}</p><p><strong>Leakage remanescente:</strong> ${esc(v.leakage_restante)}</p><p><strong>Tratamento:</strong> ${esc(v.tratamento)}</p>`;
+    byId('limitations').innerHTML=d.limites.map(x=>`<li>${esc(x)}</li>`).join('');
+    byId('methodology').innerHTML=Object.entries(report.methodology).map(([k,v])=>`<p><strong>${esc(k)}:</strong> ${esc(v)}</p>`).join('');
+    byId('result').hidden=false; selectedRanking(); renderComparisonCharts();
+  }
+  async function load() {
+    byId('status').textContent='Calculando métodos para o recorte selecionado…';
+    byId('status').className='';
+    byId('result').hidden=true;
+    try {
+      const params=new URLSearchParams({team:byId('team').value,target:byId('target').value});
+      const selectedHybrid=[...byId('hybrid-method-options').querySelectorAll('input:checked')].map(input=>input.value);
+      if(selectedHybrid.length) params.set('hybrid_methods',selectedHybrid.join(','));
+      const response=await fetch(`/api/feature-selection?${params}`), data=await response.json();
+      if(!response.ok) throw new Error(data.error || 'Não foi possível calcular a análise.');
+      report=data; byId('status').textContent='Resultados atualizados.'; render();
+    } catch(error) { byId('status').textContent=error.message; byId('status').className='error'; }
+  }
+  ['team','target'].forEach(id=>byId(id).addEventListener('change',load));
+  byId('method').addEventListener('change',selectedRanking);byId('topn').addEventListener('change',selectedRanking);
+  byId('hybrid-method-options').addEventListener('change',event=>{
+    if(!event.target.matches('input[type="checkbox"]')) return;
+    if(!byId('hybrid-method-options').querySelector('input:checked')) {
+      event.target.checked=true;
+      byId('status').textContent='O ranking híbrido precisa de pelo menos um método.';
+      return;
+    }
+    load();
+  });
+  load();
+})();
+</script>
+</body>
+</html>

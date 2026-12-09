@@ -1,6 +1,7 @@
 <nav class="project-switch" aria-label="Escolha do projeto">
-  <a href="{{ url_for('index') }}"{% if not project_two %} aria-current="page"{% endif %}>Projeto 1</a>
+  <a href="{{ url_for('index') }}"{% if not project_two and not project_three|default(false) %} aria-current="page"{% endif %}>Projeto 1</a>
   <a href="{{ url_for('project_two') }}"{% if project_two %} aria-current="page"{% endif %}>Projeto 2</a>
+  <a href="{{ url_for('project_three.project_three') }}"{% if project_three|default(false) %} aria-current="page"{% endif %}>Projeto 3</a>
 </nav>
 <nav class="site-nav" aria-label="Navegação por tema" data-expanded="false">
   <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation-topics">
@@ -11,6 +12,12 @@
     <a class="nav-section-link" href="#agrupamentos">Perfis, gráficos e interpretações</a>
     <a class="nav-section-link" href="#comparacao-clusters">Comparação e conclusão</a>
     <a class="nav-section-link" href="#teoria-clusters">Teoria dos cinco algoritmos</a>
+    {% elif project_three|default(false) %}
+    <a class="nav-section-link" href="#config-title">Time e alvo</a>
+    <a class="nav-section-link" href="#ranking-chart">Rankings dos métodos</a>
+    <a class="nav-section-link" href="#method-criteria">Critérios de seleção</a>
+    <a class="nav-section-link" href="#redundancy">Diagnóstico das variáveis</a>
+    <a class="nav-section-link" href="#methodology">Metodologia e limites</a>
     {% else %}
     <details class="nav-group">
       <summary>Dados e estatísticas <svg class="nav-chevron" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="m5 7.5 5 5 5-5"/></svg></summary>
